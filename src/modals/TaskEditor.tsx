@@ -1,11 +1,11 @@
 import { useMemo, useRef, useState, type FormEvent } from 'react';
-import { Archive, ChevronDown, Copy, History, Paperclip, Repeat, Target, Trash2, Upload } from 'lucide-react';
+import { Archive, Bell, Briefcase, ChevronDown, House, Copy, History, Paperclip, Repeat, Target, Trash2, Upload } from 'lucide-react';
 import { useStore } from '../store';
 import { api } from '../api';
-import { MAX_ATTACHMENT_BYTES, PRIORITIES, TASK_STATUSES, WORK_TYPES, type Priority, type TaskStatus } from '../../shared/constants';
+import { AREAS, AREA_LABEL, MAX_ATTACHMENT_BYTES, PRIORITIES, type Area, TASK_STATUSES, WORK_TYPES, type Priority, type TaskStatus } from '../../shared/constants';
 import { formatDateTime } from '../../shared/dates';
 import type { Task } from '../../shared/types';
-import { cx, projectOf, today } from '../lib';
+import { cx, fromLocalInput, projectOf, reminderPreset, toLocalInput, today } from '../lib';
 import { Modal } from '../components/ui';
 
 function formatSize(bytes: number) {
@@ -14,14 +14,16 @@ function formatSize(bytes: number) {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
-export function TaskEditor({ id, defaults, onClose }: { id: string | null; defaults?: { dueDate?: string; projectName?: string }; onClose: () => void }) {
-  const { data, act, confirm, track, replaceData, toast } = useStore();
+export function TaskEditor({ id, defaults, onClose }: { id: string | null; defaults?: { dueDate?: string; projectName?: string; area?: Area; title?: string }; onClose: () => void }) {
+  const { data, act, confirm, track, replaceData, toast, area: areaFilter } = useStore();
   const task = id ? data.tasks.find((t) => t.id === id) ?? null : null;
   const freq = data.settings.reportFrequency === 'weekly' ? 'settimanale' : 'mensile';
 
   const [form, setForm] = useState(() => ({
     recurring: !!task?.recurrenceId,
-    title: task?.title ?? '',
+    area: (task?.area ?? defaults?.area ?? (areaFilter === 'tutte' ? 'lavoro' : areaFilter)) as Area,
+    remindAt: toLocalInput(task?.remindAt),
+    title: task?.title ?? defaults?.title ?? '',
     projectName: task ? projectOf(data.projects, task.projectId)?.name ?? '' : defaults?.projectName ?? '',
     dueDate: task?.dueDate ?? defaults?.dueDate ?? '',
     priority: (task?.priority ?? 'Media') as Priority,
@@ -70,6 +72,8 @@ export function TaskEditor({ id, defaults, onClose }: { id: string | null; defau
       priority: form.priority,
       status: form.status,
       recurring: form.recurring,
+      area: form.area,
+      remindAt: fromLocalInput(form.remindAt),
       description: form.description,
       client: form.client,
       workType: form.workType,
@@ -172,6 +176,13 @@ export function TaskEditor({ id, defaults, onClose }: { id: string | null; defau
       }
     >
       <form id="task-form" onSubmit={submit} style={{ display: 'grid', gap: 14 }}>
+        <div className="area-pick" role="radiogroup" aria-label="Area">
+          {AREAS.map((a) => (
+            <button key={a} type="button" className={cx(`area-${a}`, form.area === a && 'active')} aria-pressed={form.area === a} onClick={() => set('area', a)}>
+              {a === 'lavoro' ? <Briefcase size={16} /> : <House size={16} />} {AREA_LABEL[a]}
+            </button>
+          ))}
+        </div>
         <div className="kind-switch" role="radiogroup" aria-label="Tipo di task">
           <button type="button" className={cx(!form.recurring && 'active')} onClick={() => set('recurring', false)} aria-pressed={!form.recurring}>
             <strong>
@@ -203,6 +214,28 @@ export function TaskEditor({ id, defaults, onClose }: { id: string | null; defau
           <label className="field">
             <span>Scadenza</span>
             <input className="input" type="date" value={form.dueDate} onChange={(e) => set('dueDate', e.target.value)} />
+          </label>
+          <label className="field" style={{ gridColumn: '1 / -1' }}>
+            <span>
+              <Bell size={12} /> Promemoria
+            </span>
+            <div className="remind-row">
+              <input className="input" type="datetime-local" value={form.remindAt} onChange={(e) => set('remindAt', e.target.value)} />
+              <button type="button" className="chip" onClick={() => set('remindAt', toLocalInput(reminderPreset('later')))}>
+                Tra 1 h
+              </button>
+              <button type="button" className="chip" onClick={() => set('remindAt', toLocalInput(reminderPreset('evening')))}>
+                Stasera
+              </button>
+              <button type="button" className="chip" onClick={() => set('remindAt', toLocalInput(reminderPreset('tomorrow')))}>
+                Domani 9:00
+              </button>
+              {form.remindAt && (
+                <button type="button" className="chip" onClick={() => set('remindAt', '')}>
+                  Nessuno
+                </button>
+              )}
+            </div>
           </label>
           <label className="field">
             <span>Priorità</span>

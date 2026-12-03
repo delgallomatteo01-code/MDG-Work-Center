@@ -3,16 +3,20 @@ import { AlertTriangle, ArrowRight, CalendarRange, CheckCircle2, Copy, Flame, In
 import { useStore } from '../store';
 import { TASK_STATUSES } from '../../shared/constants';
 import { addDays, formatDate, monthStart, romeDateOf, weekStart } from '../../shared/dates';
-import { STATUS_COLOR, focusTasks, isOpen, isOverdue, projectOf, today as getToday } from '../lib';
-import { Due, Empty, PriorityBadge, ProgressBar, taskProgress } from '../components/ui';
+import { STATUS_COLOR, focusTasks, inArea, isOpen, isOverdue, projectOf, today as getToday } from '../lib';
+import { AreaIcon, Due, Empty, PriorityBadge, ProgressBar, taskProgress } from '../components/ui';
+import { AreaSwitch } from '../components/AreaSwitch';
+import { RemindersStrip, dueSoon, useNow } from '../components/Reminders';
 import { copyText } from '../clipboard';
 import { reportCopyText } from '../../shared/report';
 import type { Report } from '../../shared/types';
 
 export function Dashboard() {
-  const { data, navigate, openModal, toast } = useStore();
+  const { data, navigate, openModal, toast, area } = useStore();
   const today = getToday();
-  const active = useMemo(() => data.tasks.filter((t) => !t.archived), [data.tasks]);
+  const now = useNow();
+  const active = useMemo(() => data.tasks.filter((t) => !t.archived && inArea(t, area)), [data.tasks, area]);
+  const soon = useMemo(() => dueSoon(active, data.settings.notificationHours, now), [active, data.settings.notificationHours, now]);
 
   const stats = useMemo(() => {
     const open = active.filter(isOpen);
@@ -77,15 +81,22 @@ export function Dashboard() {
 
   return (
     <>
+      <div className="dash-top">
+      <AreaSwitch />
       <div className="dash-alert">
         <Sparkles size={18} color="var(--accent)" />
         <p>
           Hai <b>{attention}</b> {attention === 1 ? 'attività che merita' : 'attività che meritano'} attenzione oggi
+          {soon.length > 0 && (
+            <span className="muted"> · {soon.length} in scadenza entro {data.settings.notificationHours} h</span>
+          )}
         </p>
         <button className="btn btn-sm" onClick={() => navigate('tasks', 'today')}>
           Vai alle priorità <ArrowRight size={14} />
         </button>
       </div>
+      </div>
+      <RemindersStrip />
 
       <div className="kpis">
         <Kpi icon={<CalendarRange size={19} />} color="var(--accent-2)" value={stats.next7} label="Entro 7 giorni" sub={`${stats.dueToday} in scadenza oggi`} />
@@ -116,7 +127,7 @@ export function Dashboard() {
                 return (
                   <div
                     key={t.id}
-                    className="focus-row"
+                    className={`focus-row area-${t.area}`}
                     role="button"
                     tabIndex={0}
                     onClick={() => openModal({ kind: 'taskView', id: t.id })}
@@ -124,7 +135,9 @@ export function Dashboard() {
                   >
                     <span className="focus-index">{String(i + 1).padStart(2, '0')}</span>
                     <div style={{ minWidth: 0 }}>
-                      <div className="focus-title">{t.title}</div>
+                      <div className="focus-title">
+                        <AreaIcon area={t.area} size={13} /> {t.title}
+                      </div>
                       <div className="focus-project">{p?.name ?? 'Senza progetto'}</div>
                     </div>
                     <ProgressBar value={taskProgress(t)} color={p?.color ?? 'var(--status-todo)'} />

@@ -6,6 +6,7 @@ import { ProjectEditor } from './ProjectEditor';
 import { ProjectDetail } from './ProjectDetail';
 import { NoteEditor, NoteView } from './NoteModals';
 import { ReportPreview } from './ReportPreview';
+import { QuickAdd } from './QuickAdd';
 
 export function ModalHost() {
   const { modal, closeModal, confirmDialog } = useStore();
@@ -13,6 +14,7 @@ export function ModalHost() {
     <>
       {modal?.kind === 'taskEditor' && <TaskEditor key={modal.id ?? 'new'} id={modal.id} defaults={modal.defaults} onClose={closeModal} />}
       {modal?.kind === 'taskView' && <TaskView id={modal.id} onClose={closeModal} />}
+      {modal?.kind === 'quickAdd' && <QuickAdd area={modal.area} onClose={closeModal} />}
       {modal?.kind === 'projectEditor' && <ProjectEditor key={modal.id ?? 'new'} id={modal.id} onClose={closeModal} />}
       {modal?.kind === 'projectDetail' && <ProjectDetail id={modal.id} onClose={closeModal} />}
       {modal?.kind === 'noteEditor' && <NoteEditor key={modal.id ?? 'new'} id={modal.id} onClose={closeModal} />}

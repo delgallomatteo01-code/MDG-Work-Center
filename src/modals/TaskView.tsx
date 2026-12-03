@@ -1,12 +1,14 @@
-import { ExternalLink, Pencil } from 'lucide-react';
+import { CalendarPlus, ExternalLink, Pencil } from 'lucide-react';
 import { useStore } from '../store';
-import { formatDate, formatMinutes } from '../../shared/dates';
+import { api } from '../api';
+import { formatDate, formatDateTime, formatMinutes } from '../../shared/dates';
 import { projectOf, safeHref } from '../lib';
-import { Modal, PriorityBadge, ProgressBar, StatusBadge, taskProgress } from '../components/ui';
+import { AreaBadge, Modal, PriorityBadge, ProgressBar, StatusBadge, taskProgress } from '../components/ui';
+import { canExportIcs, icsFileName, taskToIcs } from '../ics';
 
 /** Dettaglio di sola lettura, distinto dall'editor. */
 export function TaskView({ id, onClose }: { id: string; onClose: () => void }) {
-  const { data, navigate } = useStore();
+  const { data, navigate, toast } = useStore();
   const t = data.tasks.find((x) => x.id === id);
   if (!t)
     return (
@@ -22,6 +24,7 @@ export function TaskView({ id, onClose }: { id: string; onClose: () => void }) {
       onClose={onClose}
       headExtra={
         <div style={{ display: 'flex', gap: 6, marginTop: 8, flexWrap: 'wrap' }}>
+          <AreaBadge area={t.area} />
           <StatusBadge status={t.status} />
           <PriorityBadge priority={t.priority} />
           {t.recurrenceId && <span className="badge">Ricorrente</span>}
@@ -33,6 +36,20 @@ export function TaskView({ id, onClose }: { id: string; onClose: () => void }) {
             <Pencil size={13} /> Usa la matita sulla card per modificare
           </span>
           <span className="spacer" />
+          {canExportIcs(t) && (
+            <button
+              className="btn"
+              title="Scarica un evento con avviso: il telefono ti notifica anche ad app chiusa"
+              onClick={() =>
+                api
+                  .saveFile(icsFileName(t), new Blob([taskToIcs(t)], { type: 'text/calendar' }))
+                  .then(() => toast('Evento pronto: aprilo per aggiungerlo al calendario'))
+                  .catch((e: Error) => toast(e.message, { tone: 'error' }))
+              }
+            >
+              <CalendarPlus size={15} /> Aggiungi al calendario
+            </button>
+          )}
           <button className="btn" onClick={onClose}>
             Chiudi
           </button>
@@ -64,6 +81,7 @@ export function TaskView({ id, onClose }: { id: string; onClose: () => void }) {
         <Item label="Tipologia" value={t.workType} />
         <Item label="Inizio" value={formatDate(t.startDate)} />
         <Item label="Scadenza" value={t.dueDate ? formatDate(t.dueDate) : 'Nessuna'} />
+        <Item label="Promemoria" value={t.remindAt ? formatDateTime(t.remindAt) : 'Nessuno'} />
         <Item label="Tempo effettivo / stimato" value={`${formatMinutes(t.actualMinutes)} / ${formatMinutes(t.estimatedMinutes)}`} />
       </div>
       {t.notes && (

@@ -388,3 +388,38 @@ describe('allegati e logo', () => {
     expect((await agent.get('/api/branding/logo')).headers['content-type']).toContain('svg');
   });
 });
+
+describe('area lavoro/personale e promemoria', () => {
+  it('area salvata, ereditata da ricorrenze e duplicati; report solo lavoro', async () => {
+    const { login, load, act, setTime } = setup('2026-10-14T10:00:00Z');
+    await login();
+    let d: AppData = await load();
+    expect(d.tasks.every((t) => t.area === 'lavoro')).toBe(true);
+    const p = await act('createTask', { title: 'Palestra', area: 'personale', remindAt: '2026-10-14T16:30:00Z', recurring: true, dueDate: '2026-10-15' });
+    d = p.data;
+    const gym = d.tasks.find((t) => t.id === p.createdId)!;
+    expect(gym).toMatchObject({ area: 'personale', remindAt: '2026-10-14T16:30:00.000Z' });
+    const dup = await act('duplicateTask', { id: gym.id });
+    expect((dup.data as AppData).tasks.find((t) => t.id === dup.createdId)).toMatchObject({ area: 'personale', remindAt: null });
+    await act('createTask', { title: 'x', area: 'casa' }, 400);
+    await act('createTask', { title: 'x', remindAt: 'domani' }, 400);
+
+    await act('updateTask', { id: gym.id, status: 'Completato' });
+    const w = await act('generateReport', { kind: 'weekly' });
+    const rep = (w.data as AppData).reports.find((r) => r.id === w.createdId)!;
+    expect(rep.plainText).not.toContain('Palestra');
+    expect(rep.taskCount).toBe(1); // solo la demo di lavoro completata
+
+    setTime('2026-10-20T08:00:00Z');
+    d = await load();
+    const next = d.tasks.find((t) => t.title === 'Palestra' && t.recurrencePeriod === 'weekly:2026-10-19')!;
+    expect(next).toMatchObject({ area: 'personale', remindAt: null });
+
+    await act('updateTask', { id: next.id, remindAt: null });
+    const snap = (await load() as AppData).tasks.find((t) => t.id === next.id)!;
+    await act('updateTask', { id: next.id, area: 'lavoro', remindAt: '2026-10-21T07:00:00Z' });
+    await act('restoreTaskSnapshot', { task: snap, template: null });
+    d = await load();
+    expect(d.tasks.find((t) => t.id === next.id)).toMatchObject({ area: 'personale', remindAt: null });
+  });
+});

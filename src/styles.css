@@ -19,6 +19,8 @@
   --status-review: #7656a8;
   --status-wait: #b98300;
   --danger: #d93636;
+  --area-work: var(--accent);
+  --area-personal: #2f6fb0;
   --shadow: 0 1px 2px rgba(39, 39, 39, 0.04), 0 6px 20px rgba(39, 39, 39, 0.05);
   --shadow-lg: 0 24px 60px rgba(20, 20, 18, 0.22);
   --radius-card: 16px;
@@ -47,6 +49,7 @@
   --status-wait: #f2c94c;
   --success: #4fb48f;
   --danger: #ff6b6b;
+  --area-personal: #7db3e8;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.25);
   color-scheme: dark;
 }
@@ -76,6 +79,7 @@ textarea {
 }
 button {
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 a {
   color: var(--accent);
@@ -2235,6 +2239,347 @@ table.list {
   height: 54px;
 }
 
+/* ───────────────── Aree: lavoro / personale ───────────────── */
+.area-lavoro {
+  --area: var(--area-work);
+}
+.area-personale {
+  --area: var(--area-personal);
+}
+.area-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  color: var(--area);
+  background: color-mix(in srgb, var(--area) 13%, transparent);
+  flex: none;
+  vertical-align: -5px;
+}
+.area-badge {
+  --c: var(--area);
+}
+/* Le task personali hanno una banda laterale blu e fondo leggermente tinto, quelle di lavoro restano neutre */
+.tcard.area-personale,
+.acard.area-personale,
+.mrow.area-personale {
+  border-left: 4px solid var(--area-personal);
+  background: color-mix(in srgb, var(--area-personal) 5%, var(--card));
+}
+.tcard.area-lavoro,
+.acard.area-lavoro,
+.mrow.area-lavoro {
+  border-left: 4px solid color-mix(in srgb, var(--area-work) 70%, transparent);
+}
+.tcard-top .area-icon {
+  margin-left: -2px;
+}
+.focus-title .area-icon,
+.list .title-cell strong .area-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 4px;
+}
+.cal-task.area-personale {
+  background: color-mix(in srgb, var(--area-personal) 10%, var(--surface));
+  border-left-style: dashed;
+}
+.area-switch .sw-lavoro.active {
+  color: var(--area-work);
+}
+.area-switch .sw-personale.active {
+  color: var(--area-personal);
+}
+.area-pick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.area-pick button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  font-weight: 650;
+  color: var(--muted);
+}
+.area-pick button.active {
+  border-color: var(--area);
+  color: var(--area);
+  background: color-mix(in srgb, var(--area) 9%, var(--card));
+}
+.area-pick.big button {
+  height: 54px;
+  font-size: 15px;
+}
+.remind-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.remind-row .input {
+  flex: 1 1 200px;
+  width: auto;
+}
+.field > span svg {
+  vertical-align: -2px;
+}
+.dash-top {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.dash-top .area-switch {
+  align-self: center;
+}
+.dash-top .dash-alert {
+  flex: 1;
+  min-width: 260px;
+  margin-bottom: 0;
+}
+.reminders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--prio-medium) 40%, var(--border));
+  background: color-mix(in srgb, var(--prio-medium) 8%, var(--card));
+}
+.reminders-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--prio-medium);
+  padding: 0 4px;
+}
+.reminder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 8px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  min-width: 0;
+  max-width: 100%;
+}
+.reminder-title {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+}
+.reminder-title strong {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+.reminder-title small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ───────────────── Inserimento rapido ───────────────── */
+.quick {
+  display: grid;
+  gap: 14px;
+}
+.quick-title {
+  height: 52px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.quick-row {
+  display: grid;
+  gap: 6px;
+}
+.quick-row .chips {
+  margin: 0;
+}
+.quick-row .chip {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+.quick-save {
+  height: 52px;
+  font-size: 16px;
+}
+.quick-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ───────────────── Telefono: lista a una mano ───────────────── */
+.mobile-tools {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.mobile-tools .area-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.mobile-tools .area-switch button {
+  justify-content: center;
+  height: 38px;
+}
+.mobile-tools .search {
+  min-width: 0;
+}
+.mobile-tools .chips {
+  margin: 0;
+}
+.mlist {
+  display: grid;
+  gap: 18px;
+}
+.mgroup {
+  display: grid;
+  gap: 8px;
+}
+.mgroup h3,
+.mgroup-toggle {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+}
+.mgroup h3.danger {
+  color: var(--danger);
+}
+.mgroup h3 span,
+.mgroup-toggle span {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.mgroup-toggle {
+  border: 0;
+  background: transparent;
+  height: 36px;
+}
+.mgroup-toggle svg {
+  margin-left: auto;
+  transition: transform 0.15s;
+}
+.mgroup-toggle.open svg {
+  transform: rotate(180deg);
+}
+.mrow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  min-height: 62px;
+  padding: 4px 6px 4px 2px;
+}
+.mcheck {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.mcheck span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid var(--c);
+  display: block;
+}
+.mrow.done .mcheck span {
+  background: var(--success);
+  border-color: var(--success);
+  box-shadow: inset 0 0 0 3px var(--card);
+}
+.mbody {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 8px 4px;
+  display: grid;
+  gap: 4px;
+}
+.mbody strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mrow.done .mbody strong {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.mmeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mmeta .area-icon {
+  width: 20px;
+  height: 20px;
+}
+.mstatus {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.mstatus select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  font-size: 16px;
+}
+.mstatus .dot {
+  width: 12px;
+  height: 12px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent);
+}
+
+/* Barra inferiore: solo telefono */
+.bottom-nav {
+  display: none;
+}
+
 /* ───────────────── Responsive ───────────────── */
 @media (max-width: 1500px) {
   .cards-4 {
@@ -2317,6 +2662,74 @@ table.list {
   }
 }
 @media (max-width: 700px) {
+  .desktop-only,
+  .topbar-actions.dash-actions {
+    display: none !important;
+  }
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    padding: 6px max(8px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--card) 94%, transparent);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+  }
+  .bottom-nav button {
+    border: 0;
+    background: transparent;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 6px 0;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    min-height: 52px;
+  }
+  .bottom-nav button.active {
+    color: var(--accent);
+  }
+  .bottom-nav .fab {
+    width: 60px;
+    height: 60px;
+    min-height: 0;
+    margin: -22px auto 0;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    place-items: center;
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .content,
+  .content.dash {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .toasts {
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+    left: 12px;
+    max-width: none;
+  }
+  .dash-top .area-switch {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dash-top .area-switch button {
+    justify-content: center;
+  }
+  .reminder {
+    width: 100%;
+  }
+  .reminder-title {
+    flex: 1;
+  }
   .topbar,
   .topbar.compact {
     padding: 0 14px;

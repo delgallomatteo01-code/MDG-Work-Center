@@ -32,6 +32,8 @@ import { SettingsView } from './views/Settings';
 import { ModalHost } from './modals/ModalHost';
 import { Toasts } from './components/Toasts';
 import { rememberLogo } from './logoCache';
+import { ReminderWatcher } from './components/Reminders';
+import type { Area } from '../shared/constants';
 
 const ICONS: Record<Section, typeof LayoutDashboard> = {
   dashboard: LayoutDashboard,
@@ -81,6 +83,7 @@ export function App({ onLogout }: { onLogout: () => void }) {
   const { data, section, navigate, setQuickFilter, saving, openModal, toast } = useStore();
   const [menuOpen, setMenuOpen] = useState(false);
   useThemeAndBrand();
+  useQuickAddLink();
 
   const today = todayRome();
   const counts = useMemo(() => {
@@ -193,7 +196,7 @@ export function App({ onLogout }: { onLogout: () => void }) {
             </span>
           )}
           {isDash && <DashboardReportActions />}
-          <div className="topbar-actions">
+          <div className="topbar-actions desktop-only">
             <button className="btn btn-primary" aria-label="Nuova task" onClick={() => openModal({ kind: 'taskEditor', id: null })}>
               <Plus size={17} />
               <span className="btn-label">Nuova task</span>
@@ -211,8 +214,10 @@ export function App({ onLogout }: { onLogout: () => void }) {
           {section === 'settings' && <SettingsView />}
         </main>
       </div>
+      <BottomNav onMenu={() => setMenuOpen(true)} go={go} />
       <ModalHost />
       <Toasts />
+      <ReminderWatcher />
     </div>
   );
 }
@@ -245,5 +250,54 @@ function DashboardReportActions() {
         <span className="btn-label">Genera report</span>
       </button>
     </div>
+  );
+}
+
+/**
+ * Link diretti per l'inserimento rapido (es. dal tasto Azione dell'iPhone tramite Comandi):
+ * #nuova, #nuova-lavoro, #nuova-personale aprono la scheda "Nuova task veloce".
+ */
+function useQuickAddLink() {
+  const { openModal } = useStore();
+  useEffect(() => {
+    const check = () => {
+      const h = window.location.hash.replace('#', '');
+      if (!/^nuova(-lavoro|-personale)?$/.test(h)) return;
+      const area = h === 'nuova-lavoro' ? 'lavoro' : h === 'nuova-personale' ? 'personale' : undefined;
+      openModal({ kind: 'quickAdd', area: area as Area | undefined });
+      try {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch {
+        /* nella cornice di claude.ai può non essere consentito: non è un problema */
+      }
+    };
+    check();
+    window.addEventListener('hashchange', check);
+    return () => window.removeEventListener('hashchange', check);
+  }, [openModal]);
+}
+
+/** Barra in basso sul telefono: tutto a portata di pollice, con il + al centro. */
+function BottomNav({ onMenu, go }: { onMenu: () => void; go: (s: Section) => void }) {
+  const { section, openModal } = useStore();
+  const item = (s: Section, label: string, Icon: typeof LayoutDashboard) => (
+    <button className={cx(section === s && 'active')} onClick={() => go(s)} aria-current={section === s ? 'page' : undefined}>
+      <Icon size={21} />
+      <span>{label}</span>
+    </button>
+  );
+  return (
+    <nav className="bottom-nav" aria-label="Navigazione rapida">
+      {item('dashboard', 'Home', LayoutDashboard)}
+      {item('tasks', 'Task', ListTodo)}
+      <button className="fab" onClick={() => openModal({ kind: 'quickAdd' })} aria-label="Nuova task veloce">
+        <Plus size={26} />
+      </button>
+      {item('calendar', 'Calendario', CalendarDays)}
+      <button onClick={onMenu}>
+        <Menu size={21} />
+        <span>Altro</span>
+      </button>
+    </nav>
   );
 }

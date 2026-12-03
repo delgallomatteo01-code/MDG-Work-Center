@@ -35,6 +35,8 @@ export function mapTask(r: Row): Task {
     workType: str(r.workType),
     status: str(r.status) as Task['status'],
     priority: str(r.priority) as Task['priority'],
+    area: (str(r.area) || 'lavoro') as Task['area'],
+    remindAt: strOrNull(r.remindAt),
     createdAt: str(r.createdAt),
     startDate: strOrNull(r.startDate),
     dueDate: strOrNull(r.dueDate),
@@ -81,6 +83,7 @@ export function mapTemplate(r: Row): RecurringTemplate {
     client: str(r.client),
     workType: str(r.workType),
     priority: str(r.priority) as RecurringTemplate['priority'],
+    area: (str(r.area) || 'lavoro') as RecurringTemplate['area'],
     baseDueDate: strOrNull(r.baseDueDate),
     estimatedMinutes: num(r.estimatedMinutes),
     notes: str(r.notes),
@@ -188,7 +191,7 @@ export const allProjects = (db: DB) => (db.prepare('SELECT * FROM projects').all
 const TASK_COLS = [
   'id', 'title', 'description', 'projectId', 'client', 'workType', 'status', 'priority', 'createdAt',
   'startDate', 'dueDate', 'estimatedMinutes', 'actualMinutes', 'notes', 'links', 'tags', 'archived',
-  'archivedAt', 'completedAt', 'recurrenceId', 'recurrencePeriod', 'deletedAt', 'updatedAt',
+  'archivedAt', 'completedAt', 'recurrenceId', 'recurrencePeriod', 'deletedAt', 'updatedAt', 'area', 'remindAt',
 ] as const;
 
 const PROJECT_COLS = [
@@ -198,7 +201,7 @@ const PROJECT_COLS = [
 
 const TEMPLATE_COLS = [
   'id', 'title', 'description', 'projectId', 'client', 'workType', 'priority', 'baseDueDate',
-  'estimatedMinutes', 'notes', 'links', 'tags', 'active', 'lastPeriodKey', 'createdAt', 'updatedAt',
+  'estimatedMinutes', 'notes', 'links', 'tags', 'active', 'lastPeriodKey', 'createdAt', 'updatedAt', 'area',
 ] as const;
 
 function toDb(v: unknown): string | number | null {

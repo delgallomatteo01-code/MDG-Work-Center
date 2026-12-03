@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { CalendarClock, X } from 'lucide-react';
-import { STATUS_PROGRESS, type Priority, type TaskStatus } from '../../shared/constants';
+import { Briefcase, CalendarClock, House, X } from 'lucide-react';
+import { AREA_LABEL, STATUS_PROGRESS, type Area, type Priority, type TaskStatus } from '../../shared/constants';
 import { diffDays, formatDate } from '../../shared/dates';
 import type { Task } from '../../shared/types';
 import { PRIORITY_COLOR, STATUS_COLOR, cx, isOpen, today } from '../lib';
@@ -135,3 +135,22 @@ export const stop = (fn: () => void) => (e: { stopPropagation: () => void }) => 
   e.stopPropagation();
   fn();
 };
+
+/** Icona dell'area: valigetta per il lavoro, casa per il personale. */
+export function AreaIcon({ area, size = 14 }: { area: Area; size?: number }) {
+  const Icon = area === 'personale' ? House : Briefcase;
+  return (
+    <span className={`area-icon area-${area}`} title={AREA_LABEL[area]} aria-label={AREA_LABEL[area]}>
+      <Icon size={size} />
+    </span>
+  );
+}
+
+export function AreaBadge({ area }: { area: Area }) {
+  return (
+    <span className={`badge area-badge area-${area}`}>
+      {area === 'personale' ? <House size={12} /> : <Briefcase size={12} />}
+      {AREA_LABEL[area]}
+    </span>
+  );
+}

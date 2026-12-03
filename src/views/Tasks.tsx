@@ -16,14 +16,18 @@ import { useStore } from '../store';
 import { PRIORITIES, TASK_STATUSES, WORK_TYPES, type TaskStatus } from '../../shared/constants';
 import { formatDate, formatMinutesShort } from '../../shared/dates';
 import type { Task } from '../../shared/types';
-import { PRIORITY_COLOR, QUICK_FILTERS, STATUS_COLOR, cx, matchesQuick, projectOf, sortTasks, type SortKey } from '../lib';
-import { Due, Empty, PriorityBadge, StatusBadge, dueState, stop } from '../components/ui';
+import { PRIORITY_COLOR, QUICK_FILTERS, STATUS_COLOR, cx, inArea, matchesQuick, projectOf, sortTasks, type SortKey } from '../lib';
+import { AreaSwitch } from '../components/AreaSwitch';
+import { useIsPhone } from '../useMedia';
+import { MobileTaskList } from './TasksMobile';
+import { AreaIcon, Due, Empty, PriorityBadge, StatusBadge, dueState, stop } from '../components/ui';
 import { CalendarGrid } from '../components/CalendarGrid';
 
 type View = 'cards' | 'list' | 'calendar';
 
 export function TasksView() {
-  const { data, quickFilter, setQuickFilter, openModal } = useStore();
+  const { data, quickFilter, setQuickFilter, openModal, area } = useStore();
+  const phone = useIsPhone();
   const [view, setView] = useState<View>('cards');
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('');
@@ -36,6 +40,7 @@ export function TasksView() {
     const needle = q.trim().toLowerCase();
     const list = data.tasks.filter((t) => {
       if (t.archived) return false;
+      if (!inArea(t, area)) return false;
       if (!matchesQuick(t, quickFilter)) return false;
       if (status && t.status !== status) return false;
       if (priority && t.priority !== priority) return false;
@@ -48,11 +53,33 @@ export function TasksView() {
       return true;
     });
     return sortTasks(list, sort);
-  }, [data.tasks, quickFilter, q, status, priority, project, workType, sort]);
+  }, [data.tasks, quickFilter, q, status, priority, project, workType, sort, area]);
+
+  if (phone)
+    return (
+      <>
+        <div className="mobile-tools">
+          <AreaSwitch />
+          <label className="search">
+            <Search size={16} />
+            <input className="input" placeholder="Cerca" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Cerca task" />
+          </label>
+          <div className="chips" role="tablist" aria-label="Filtri rapidi">
+            {QUICK_FILTERS.map((f) => (
+              <button key={f.id} className={cx('chip', quickFilter === f.id && 'active')} onClick={() => setQuickFilter(f.id)}>
+                {f.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <MobileTaskList tasks={filtered} />
+      </>
+    );
 
   return (
     <>
       <div className="toolbar">
+        <AreaSwitch />
         <div className="segmented" role="tablist" aria-label="Vista">
           <button className={cx(view === 'cards' && 'active')} onClick={() => setView('cards')}>
             <LayoutGrid size={14} /> Task cards
@@ -245,11 +272,12 @@ function CardBody({ task, dragging, overlay, onOpen, onEdit }: { task: Task; dra
   const { data } = useStore();
   const p = projectOf(data.projects, task.projectId);
   return (
-    <div className={cx('tcard', dragging && 'dragging', overlay && 'drag-overlay')} onClick={onOpen}>
+    <div className={cx('tcard', `area-${task.area}`, dragging && 'dragging', overlay && 'drag-overlay')} onClick={onOpen}>
       <div className="tcard-top">
         <span className="grip" aria-hidden="true">
           <GripVertical size={15} />
         </span>
+        <AreaIcon area={task.area} />
         <PriorityBadge priority={task.priority} />
         {onEdit && (
           <button className="icon-btn" onClick={stop(onEdit)} onPointerDown={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()} onTouchStart={(e) => e.stopPropagation()} aria-label="Modifica task">
@@ -305,12 +333,14 @@ function TaskTable({ tasks }: { tasks: Task[] }) {
             const p = projectOf(data.projects, t.projectId);
             const st = dueState(t);
             return (
-              <tr key={t.id} onClick={() => openModal({ kind: 'taskView', id: t.id })}>
+              <tr key={t.id} className={`area-${t.area}`} onClick={() => openModal({ kind: 'taskView', id: t.id })}>
                 <td>
                   <div className="title-cell">
                     <span className="prio-bar" style={{ ['--c' as string]: PRIORITY_COLOR[t.priority] }} />
                     <div>
-                      <strong>{t.title}</strong>
+                      <strong>
+                        <AreaIcon area={t.area} size={13} /> {t.title}
+                      </strong>
                       <small>
                         {t.workType}
                         {t.client ? ` · ${t.client}` : ''}

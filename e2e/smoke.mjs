@@ -216,7 +216,7 @@ await page.getByLabel('Apri menu').click();
 await page.locator('.sidebar .nav button', { hasText: 'Le mie task' }).click();
 await page.waitForTimeout(300);
 await shot('mobile-tasks');
-await page.getByRole('button', { name: 'Nuova task' }).first().click();
+await page.getByLabel('Nuova task veloce').click();
 await page.waitForTimeout(300);
 await shot('mobile-modal');
 

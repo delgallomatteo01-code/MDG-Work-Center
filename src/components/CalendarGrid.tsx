@@ -99,7 +99,7 @@ export function CalendarGrid({
                   return (
                     <button
                       key={t.id}
-                      className={cx('cal-task', st, t.status === 'Completato' && 'done')}
+                      className={cx('cal-task', `area-${t.area}`, st, t.status === 'Completato' && 'done')}
                       style={{ ['--c' as string]: p?.color ?? 'var(--muted)' }}
                       onClick={() => onOpen(t)}
                       title={t.title}

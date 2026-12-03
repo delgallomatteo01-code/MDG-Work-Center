@@ -1,10 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { api, type ActionResponse } from './api';
-import type { QuickFilter, Section } from './lib';
+import type { AreaFilter, QuickFilter, Section } from './lib';
+import type { Area } from '../shared/constants';
 import type { AppData } from '../shared/types';
 
 export type Modal =
-  | { kind: 'taskEditor'; id: string | null; defaults?: { dueDate?: string; projectName?: string } }
+  | { kind: 'taskEditor'; id: string | null; defaults?: { dueDate?: string; projectName?: string; area?: Area; title?: string } }
+  | { kind: 'quickAdd'; area?: Area }
   | { kind: 'taskView'; id: string }
   | { kind: 'projectEditor'; id: string | null }
   | { kind: 'projectDetail'; id: string }
@@ -42,6 +44,8 @@ interface Store {
   saving: boolean;
   section: Section;
   quickFilter: QuickFilter;
+  area: AreaFilter;
+  setArea: (a: AreaFilter) => void;
   navigate: (s: Section, quick?: QuickFilter) => void;
   setQuickFilter: (q: QuickFilter) => void;
   modal: Modal | null;
@@ -70,6 +74,22 @@ export function StoreProvider({ initial, children }: { initial: AppData; childre
   const [pending, setPending] = useState(0);
   const [section, setSection] = useState<Section>('dashboard');
   const [quickFilter, setQuickFilter] = useState<QuickFilter>('all');
+  const [area, setAreaState] = useState<AreaFilter>(() => {
+    try {
+      const v = localStorage.getItem('wc-area');
+      return v === 'lavoro' || v === 'personale' ? v : 'tutte';
+    } catch {
+      return 'tutte';
+    }
+  });
+  const setArea = useCallback((a: AreaFilter) => {
+    setAreaState(a);
+    try {
+      localStorage.setItem('wc-area', a);
+    } catch {
+      /* storage non disponibile */
+    }
+  }, []);
   const [modal, setModal] = useState<Modal | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const seq = useRef(0);
@@ -167,6 +187,8 @@ export function StoreProvider({ initial, children }: { initial: AppData; childre
       saving: pending > 0,
       section,
       quickFilter,
+      area,
+      setArea,
       navigate,
       setQuickFilter,
       modal,
@@ -181,7 +203,7 @@ export function StoreProvider({ initial, children }: { initial: AppData; childre
       confirm,
       confirmDialog,
     }),
-    [data, pending, section, quickFilter, navigate, modal, closeModal, toasts, toast, dismissToast, act, track, confirm, confirmDialog],
+    [data, pending, section, quickFilter, area, setArea, navigate, modal, closeModal, toasts, toast, dismissToast, act, track, confirm, confirmDialog],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

@@ -21,6 +21,7 @@ import {
   NOTE_TITLE_MAX,
   PERSONAL_NAME_MAX,
   PRIORITIES,
+  AREAS,
   PROJECT_STATUSES,
   REPORT_EXCLUDE_DELETED_TASKS,
   TASK_STATUSES,
@@ -180,6 +181,8 @@ export class Workspace {
         workType,
         status,
         priority,
+        area: 'lavoro',
+        remindAt: null,
         createdAt: now,
         startDate: today,
         dueDate: addDays(today, dueOffset),
@@ -238,6 +241,8 @@ export class Workspace {
         workType: tpl.workType,
         status: 'Da iniziare',
         priority: tpl.priority,
+        area: tpl.area,
+        remindAt: null,
         createdAt: now,
         startDate: today,
         dueDate: recurrenceDueDate(s.reportFrequency, tpl.baseDueDate, today),
@@ -285,7 +290,8 @@ export class Workspace {
 
   private createReport(start: string, end: string, source: ReportSource, frequency: ReportFrequency): ActionResult {
     const s = getSettings(this.db);
-    const tasks = selectReportTasks(allTasks(this.db), start, end, REPORT_EXCLUDE_DELETED_TASKS);
+    // I report riguardano il lavoro: le task personali non entrano.
+    const tasks = selectReportTasks(allTasks(this.db).filter((t) => t.area === 'lavoro'), start, end, REPORT_EXCLUDE_DELETED_TASKS);
     if (tasks.length === 0 && s.emptyReportBehavior === 'skip') {
       return { skipped: true, message: 'Nessuna attività completata nel periodo: report non creato.' };
     }
@@ -406,6 +412,15 @@ export class Workspace {
     if ('workType' in p) t.workType = p.workType ? oneOf(p.workType, WORK_TYPES, 'Tipologia') : 'Altro';
     if ('status' in p) t.status = oneOf(p.status, TASK_STATUSES, 'Stato');
     if ('priority' in p) t.priority = oneOf(p.priority, PRIORITIES, 'Priorità');
+    if ('area' in p) t.area = oneOf(p.area, AREAS, 'Area');
+    if ('remindAt' in p) {
+      if (p.remindAt == null || p.remindAt === '') t.remindAt = null;
+      else {
+        const d = typeof p.remindAt === 'string' ? new Date(p.remindAt) : null;
+        if (!d || Number.isNaN(d.getTime())) throw new ValidationError('Promemoria non valido.');
+        t.remindAt = d.toISOString();
+      }
+    }
     if ('startDate' in p) t.startDate = optionalDate(p.startDate, 'Data inizio');
     if ('dueDate' in p) t.dueDate = optionalDate(p.dueDate, 'Scadenza');
     if ('estimatedMinutes' in p) t.estimatedMinutes = minutes(p.estimatedMinutes, 'Tempo stimato');
@@ -432,6 +447,7 @@ export class Workspace {
       client: t.client,
       workType: t.workType,
       priority: t.priority,
+      area: t.area,
       baseDueDate: t.dueDate,
       estimatedMinutes: t.estimatedMinutes,
       notes: t.notes,
@@ -456,6 +472,8 @@ export class Workspace {
       workType: 'Altro',
       status: 'Da iniziare',
       priority: 'Media',
+      area: 'lavoro',
+      remindAt: null,
       createdAt: now,
       startDate: today,
       dueDate: null,
@@ -522,7 +540,7 @@ export class Workspace {
     }
     if (t.recurrenceId) {
       const existing = getTemplate(this.db, t.recurrenceId);
-      const contentChanged = ['title', 'description', 'client', 'workType', 'priority', 'dueDate', 'estimatedMinutes', 'notes', 'links', 'tags', 'projectName', 'projectId'].some(
+      const contentChanged = ['title', 'description', 'client', 'workType', 'priority', 'area', 'dueDate', 'estimatedMinutes', 'notes', 'links', 'tags', 'projectName', 'projectId'].some(
         (k) => k in p,
       );
       if (existing && existing.active && contentChanged) saveTemplate(this.db, this.templateFromTask(t, existing));
@@ -538,6 +556,7 @@ export class Workspace {
       ...src,
       id: newId(),
       title: `${src.title} — copia`.slice(0, 220),
+      remindAt: null,
       status: 'Da iniziare',
       actualMinutes: 0,
       completedAt: null,
@@ -605,6 +624,8 @@ export class Workspace {
       workType: snap.workType,
       status: snap.status,
       priority: snap.priority,
+      area: snap.area ?? 'lavoro',
+      remindAt: snap.remindAt ?? null,
       startDate: snap.startDate,
       dueDate: snap.dueDate,
       estimatedMinutes: snap.estimatedMinutes,

@@ -114,9 +114,24 @@ async function persist() {
   const prev = await readManifest();
   await store.doc(`${COLLECTION}/manifest`).set({ rev: next, chunks: n, savedAt: new Date().toISOString(), bytes: bytes.length });
   rev = next;
+  await writeFeed().catch(() => undefined);
   if (prev && prev.rev !== next) {
     for (let i = 0; i < prev.chunks; i++) await store.doc(`${COLLECTION}/c-${prev.rev}-${i}`).delete().catch(() => undefined);
   }
+}
+
+/**
+ * Riepilogo leggibile delle scadenze e dei promemoria aperti (wc/feed), separato dallo snapshot:
+ * serve a un'eventuale automazione esterna (es. promemoria via email o calendario) senza decodificare il database.
+ */
+async function writeFeed() {
+  const horizon = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
+  const items = ws!
+    .data()
+    .tasks.filter((t) => t.status !== 'Completato' && !t.archived && (t.remindAt || (t.dueDate && t.dueDate <= horizon)))
+    .map((t) => ({ id: t.id, title: t.title, area: t.area, priority: t.priority, dueDate: t.dueDate, remindAt: t.remindAt }))
+    .slice(0, 300);
+  await store.doc(`${COLLECTION}/feed`).set({ updatedAt: new Date().toISOString(), items });
 }
 
 async function boot() {

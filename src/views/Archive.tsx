@@ -4,16 +4,17 @@ import { useStore } from '../store';
 import { formatDate, formatMinutes, formatRange, romeDateOf } from '../../shared/dates';
 import { reportCopyText, reportTypeLabel } from '../../shared/report';
 import type { Report, Task } from '../../shared/types';
-import { cx, isArchivedReport, projectOf, today } from '../lib';
+import { cx, inArea, isArchivedReport, projectOf, today } from '../lib';
+import { AreaSwitch } from '../components/AreaSwitch';
 import { Empty, PriorityBadge } from '../components/ui';
 import { copyText } from '../clipboard';
 
 export function ArchiveView() {
-  const { data } = useStore();
+  const { data, area } = useStore();
   const [tab, setTab] = useState<'tasks' | 'reports'>('tasks');
   const [q, setQ] = useState('');
   const [project, setProject] = useState('');
-  const archivedTasks = data.tasks.filter((t) => t.archived);
+  const archivedTasks = data.tasks.filter((t) => t.archived && inArea(t, area));
   const archivedReports = data.reports.filter((r) => isArchivedReport(r, today()));
 
   const switchTab = (t: typeof tab) => {
@@ -32,6 +33,7 @@ export function ArchiveView() {
         </button>
       </div>
       <div className="toolbar">
+        {tab === 'tasks' && <AreaSwitch />}
         <label className="search">
           <Search size={16} />
           <input
@@ -90,7 +92,7 @@ function ArchivedTasks({ tasks, q, project }: { tasks: Task[]; q: string; projec
         const p = projectOf(data.projects, t.projectId);
         const snapshot = { task: t, template: t.recurrenceId ? data.templates.find((x) => x.id === t.recurrenceId) ?? null : null };
         return (
-          <article key={t.id} className="card acard">
+          <article key={t.id} className={`card acard area-${t.area}`}>
             <div className="meta">
               <span className="dot" style={{ ['--c' as string]: p?.color ?? 'var(--status-todo)' }} />
               {p?.name ?? 'Senza progetto'}

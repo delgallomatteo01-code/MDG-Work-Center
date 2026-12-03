@@ -1,4 +1,4 @@
-import type { Priority, ProjectStatus, TaskStatus } from './constants';
+import type { Area, Priority, ProjectStatus, TaskStatus } from './constants';
 
 export interface Task {
   id: string;
@@ -9,6 +9,9 @@ export interface Task {
   workType: string;
   status: TaskStatus;
   priority: Priority;
+  area: Area;
+  /** Promemoria: timestamp ISO; null se assente o già gestito. */
+  remindAt: string | null;
   createdAt: string;
   startDate: string | null;
   dueDate: string | null;
@@ -51,6 +54,7 @@ export interface RecurringTemplate {
   client: string;
   workType: string;
   priority: Priority;
+  area: Area;
   baseDueDate: string | null;
   estimatedMinutes: number;
   notes: string;

@@ -4,6 +4,10 @@ export type TaskStatus = (typeof TASK_STATUSES)[number];
 export const PROJECT_STATUSES = ['Da iniziare', 'In corso', 'In attesa', 'Completato'] as const;
 export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
 
+export const AREAS = ['lavoro', 'personale'] as const;
+export type Area = (typeof AREAS)[number];
+export const AREA_LABEL: Record<Area, string> = { lavoro: 'Lavoro', personale: 'Personale' };
+
 export const PRIORITIES = ['Bassa', 'Media', 'Alta', 'Urgente'] as const;
 export type Priority = (typeof PRIORITIES)[number];
 

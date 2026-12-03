@@ -1,6 +1,13 @@
 // Variante browser di server/db.ts (build Artifact): stessa API minima di node:sqlite sopra sql.js.
 import type { Database as SqlJsDatabase, SqlValue } from 'sql.js';
 import initSql from '../server/migrations/001_init.sql?raw';
+import areaSql from '../server/migrations/002_area_promemoria.sql?raw';
+
+// Stesso elenco ordinato delle migrazioni lato server.
+const MIGRATIONS: [string, string][] = [
+  ['001_init.sql', initSql],
+  ['002_area_promemoria.sql', areaSql],
+];
 
 type Param = SqlValue | undefined;
 
@@ -55,10 +62,11 @@ export function wrapDatabase(raw: SqlJsDatabase): BrowserDB {
 /** Applica lo schema (idempotente) e la riga impostazioni, come openDatabase lato server. */
 export function migrate(db: BrowserDB) {
   db.exec('CREATE TABLE IF NOT EXISTS schema_migrations (name TEXT PRIMARY KEY, appliedAt TEXT NOT NULL)');
-  if (!db.prepare('SELECT name FROM schema_migrations WHERE name = ?').get('001_init.sql')) {
+  for (const [name, sql] of MIGRATIONS) {
+    if (db.prepare('SELECT name FROM schema_migrations WHERE name = ?').get(name)) continue;
     tx(db, () => {
-      db.exec(initSql);
-      db.prepare('INSERT INTO schema_migrations (name, appliedAt) VALUES (?, ?)').run('001_init.sql', new Date().toISOString());
+      db.exec(sql);
+      db.prepare('INSERT INTO schema_migrations (name, appliedAt) VALUES (?, ?)').run(name, new Date().toISOString());
     });
   }
   if (!db.prepare('SELECT id FROM settings WHERE id = 1').get()) {

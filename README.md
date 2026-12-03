@@ -54,6 +54,21 @@ Mettilo dietro HTTPS (reverse proxy, es. Caddy/Nginx, o un PaaS come Render/Fly.
 
 `npm run build:artifact && node e2e/artifact-smoke.mjs` verifica la build con un runtime claude.ai simulato.
 
+## Lavoro / Personale, telefono e promemoria
+
+- Ogni task ha un'**area**: Lavoro (valigetta, colore accento) o Personale (casa, banda blu). Il selettore *Tutte / Lavoro / Personale* filtra dashboard, task, calendario e archivio e viene ricordato nel browser. I **report includono solo il lavoro**.
+- **Telefono** (sotto 700 px): barra in basso con il **+** al centro, task come lista di note raggruppate (Scadute, Oggi, Prossimi 7 giorni…). Cerchio = completa/riapri, tocco = dettaglio, pallino a destra = cambio stato. Nessun trascinamento.
+- **Inserimento rapido**: titolo, Lavoro/Personale, scadenza e promemoria con un tocco. Si apre anche dai link `#nuova`, `#nuova-lavoro`, `#nuova-personale`.
+- **Promemoria**: data e ora per task. Mentre l'app è aperta scattano con un avviso e restano in dashboard (Fatto / Rimanda 1 h). Le task in scadenza entro *Avviso scadenza (ore)* sono segnalate in dashboard.
+- **Notifiche ad app chiusa**: «Aggiungi al calendario» nel dettaglio task scarica un evento `.ics` con allarme; aperto sul telefono finisce nel Calendario, che notifica anche ad app chiusa.
+- Il database dell'artifact contiene anche `wc/feed`, un riepilogo leggibile delle scadenze/promemoria aperti, pensato per automazioni esterne.
+
+### Comando iPhone (tasto Azione)
+
+1. App **Comandi** → nuovo comando → azione **Scegli dal menu** con le voci *Lavoro* e *Personale*.
+2. Sotto ciascuna voce aggiungi **Apri URL** con il link dell'artifact seguito da `#nuova-lavoro` o `#nuova-personale`.
+3. Impostazioni → **Tasto Azione** → *Comando* → scegli il comando (iPhone 15 Pro e successivi). Sugli altri iPhone: Accessibilità → Tocco → **Tocca il retro**.
+
 ## Struttura
 
 ```

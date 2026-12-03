@@ -1,4 +1,4 @@
-import { PRIORITY_WEIGHT, type Priority, type TaskStatus } from '../shared/constants';
+import { PRIORITY_WEIGHT, type Area, type Priority, type TaskStatus } from '../shared/constants';
 import { addDays, romeDateOf, todayRome } from '../shared/dates';
 import type { Project, Report, Task } from '../shared/types';
 
@@ -14,6 +14,17 @@ export const SECTIONS: { id: Section; label: string }[] = [
   { id: 'notes', label: 'Note' },
   { id: 'settings', label: 'Impostazioni' },
 ];
+
+export type AreaFilter = 'tutte' | Area;
+export const AREA_FILTERS: { id: AreaFilter; label: string }[] = [
+  { id: 'tutte', label: 'Tutte' },
+  { id: 'lavoro', label: 'Lavoro' },
+  { id: 'personale', label: 'Personale' },
+];
+export const inArea = (t: Task, a: AreaFilter) => a === 'tutte' || t.area === a;
+
+/** Promemoria scattato e non ancora gestito (task aperta). */
+export const reminderDue = (t: Task, now = Date.now()) => !!t.remindAt && isOpen(t) && !t.archived && new Date(t.remindAt).getTime() <= now;
 
 export type QuickFilter = 'all' | 'today' | 'week' | 'overdue' | 'urgent' | 'review' | 'recent';
 export const QUICK_FILTERS: { id: QuickFilter; label: string }[] = [
@@ -124,4 +135,32 @@ export function safeHref(link: string): string | null {
 
 export function cx(...parts: (string | false | null | undefined)[]) {
   return parts.filter(Boolean).join(' ');
+}
+
+/** ISO → valore per <input type="datetime-local"> nell'ora del dispositivo. */
+export function toLocalInput(iso: string | null | undefined): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/** Valore di <input type="datetime-local"> → ISO, o null se vuoto. */
+export function fromLocalInput(v: string): string | null {
+  if (!v) return null;
+  const d = new Date(v);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
+}
+
+/** Preset rapidi per il promemoria. */
+export function reminderPreset(kind: 'later' | 'evening' | 'tomorrow'): string {
+  const d = new Date();
+  if (kind === 'later') d.setHours(d.getHours() + 1, d.getMinutes(), 0, 0);
+  if (kind === 'evening') d.setHours(d.getHours() >= 18 ? d.getHours() + 1 : 18, 0, 0, 0);
+  if (kind === 'tomorrow') {
+    d.setDate(d.getDate() + 1);
+    d.setHours(9, 0, 0, 0);
+  }
+  return d.toISOString();
 }
