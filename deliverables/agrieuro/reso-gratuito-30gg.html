@@ -1,9 +1,5 @@
 <!-- wp:html -->
 <style>
-/* =========================================================
-   RESO GRATUITO 30 GIORNI – tutto scoped dentro .rg30
-   (nessuna regola su body / img / i globali)
-   ========================================================= */
 .rg30 {
 	--rg-green: #479A36;
 	--rg-green-dark: #367a28;
@@ -31,7 +27,6 @@
 .rg30 p:last-child { margin-bottom: 0; }
 .rg30 strong, .rg30 b { font-weight: 700; color: #1f1f1f; }
 
-/* ---------- Titoli ---------- */
 .rg30 .rg-h2, .rg30 .rg-h3 {
 	font-family: inherit;
 	text-transform: none;
@@ -62,7 +57,6 @@
 	margin: 0 0 0.35em;
 }
 
-/* ---------- Link ---------- */
 .rg30 .rg-link-orange {
 	color: var(--rg-orange);
 	font-weight: 700;
@@ -86,7 +80,6 @@
 .rg30 .rg-cta::after { content: "→"; }
 .rg30 .rg-cta:hover { background: var(--rg-green); color: #fff; }
 
-/* ---------- Hero ---------- */
 .rg30 .rg-hero {
 	display: grid;
 	grid-template-columns: 1fr 1.1fr;
@@ -102,7 +95,6 @@
 }
 .rg30 .rg-hero-txt p:last-child { margin-bottom: 0; }
 
-/* ---------- Header sezione con nota a destra ---------- */
 .rg30 .rg-head {
 	display: flex;
 	flex-wrap: wrap;
@@ -118,7 +110,6 @@
 	color: var(--rg-muted);
 }
 
-/* ---------- Card modalità (icona + testo) ---------- */
 .rg30 .rg-steps {
 	display: grid;
 	gap: 14px;
@@ -145,7 +136,6 @@
 	color: var(--rg-muted);
 }
 
-/* ---------- Note / callout ---------- */
 .rg30 .rg-note {
 	font-size: 0.88em;
 	font-style: italic;
@@ -162,7 +152,6 @@
 }
 .rg30 .rg-callout.is-italic { font-style: italic; }
 
-/* ---------- Condizioni (3 card) ---------- */
 .rg30 .rg-trio {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
@@ -182,7 +171,6 @@
 }
 .rg30 .rg-trio-item img { width: 80px; }
 
-/* ---------- Banner informativa ---------- */
 .rg30 .rg-banner {
 	margin: 56px 0 0;
 	padding: 16px 24px;
@@ -195,7 +183,6 @@
 	text-align: center;
 }
 
-/* ---------- Testo + immagini ---------- */
 .rg30 .rg-split {
 	display: grid;
 	grid-template-columns: 1fr auto;
@@ -209,7 +196,6 @@
 }
 .rg30 .rg-split-img img { height: 200px; width: auto; }
 
-/* ---------- Liste ---------- */
 .rg30 .rg-list {
 	list-style: none;
 	margin: 0 0 1em;
@@ -239,7 +225,6 @@
 	font-size: 0.9em;
 }
 
-/* ---------- Due opzioni garanzia ---------- */
 .rg30 .rg-duo {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
@@ -263,7 +248,6 @@
 	margin-bottom: 8px;
 }
 
-/* ---------- Blocco testo secondario ---------- */
 .rg30 .rg-minor {
 	font-size: 0.92em;
 	color: #3a3a3a;
@@ -271,21 +255,14 @@
 .rg30 .rg-minor .rg-h2 { font-size: 1.35em; }
 .rg30 .rg-italic { font-style: italic; color: var(--rg-muted); }
 
-/* ---------- Lunghezza riga leggibile ---------- */
 .rg30 .rg-read { max-width: 78ch; }
 
-/* =========================================================
-   TABLET
-   ========================================================= */
 @media (max-width: 1199px) {
 	.rg30 { font-size: 16px; }
 	.rg30 .rg-hero { gap: 32px; }
 	.rg30 .rg-split-img img { height: 160px; }
 }
 
-/* =========================================================
-   MOBILE – base 14px
-   ========================================================= */
 @media (max-width: 767px) {
 	.rg30 {
 		font-size: 14px;
@@ -340,7 +317,6 @@
 
 <div class="rg30">
 
-	<!-- ================= HERO ================= -->
 	<div class="rg-hero">
 		<div class="rg-hero-img">
 			<img src="https://www.agrieuro.com/images/categorie/sconti/grafica-reso-30gg-2.jpg" alt="Reso Gratuito 30 Giorni AgriEuro" loading="lazy">
@@ -352,7 +328,6 @@
 		</div>
 	</div>
 
-	<!-- ================= MODALITÀ ================= -->
 	<div class="rg-head">
 		<h2 class="rg-h2">Modalità di esercizio del Reso/Cambio Gratuito 30 Giorni*</h2>
 		<span class="rg-head-note">*Leggi l'informativa completa a fondo pagina</span>
@@ -412,7 +387,6 @@
 
 	<div class="rg-callout is-italic">*Un utilizzo anche breve o il danneggiamento del prodotto (o sue parti), oppure la rottura o l'assenza dell'imballo sono motivo di respingimento della richiesta di Reso Gratuito 30 Giorni.</div>
 
-	<!-- ================= CONDIZIONI ================= -->
 	<h2 class="rg-h2">Le condizioni</h2>
 	<p>Sulla merce resa, AgriEuro effettuerà un controllo per accertare:</p>
 
@@ -431,7 +405,6 @@
 		</div>
 	</div>
 
-	<!-- ================= INFORMATIVA ================= -->
 	<div class="rg-banner" id="informativa">Informativa completa</div>
 
 	<h2 class="rg-h2">Accettazione da parte di AgriEuro</h2>
@@ -490,7 +463,6 @@
 		<a class="rg-cta" href="https://www.agrieuro.com/diritto-di-recesso.html" target="_blank" rel="noopener noreferrer">Vai alla pagina Diritto di Recesso</a>
 	</div>
 
-	<!-- ================= TESTO SECONDARIO ================= -->
 	<div class="rg-minor">
 
 		<h2 class="rg-h2">Gestione dei difetti di conformità in garanzia con sostituzione/ripristino</h2>
