@@ -16,8 +16,9 @@
 	font-size: 18px;
 	line-height: 1.65;
 	color: var(--rg-text);
-	max-width: 1200px;
-	margin: 0 auto;
+	max-width: none;
+	margin: 0;
+	box-sizing: border-box;
 	padding: 0 20px 40px;
 	text-align: left;
 }
@@ -192,7 +193,7 @@
 	gap: 14px;
 	justify-content: flex-end;
 	flex: 0 0 46%;
-	max-width: 560px;
+	max-width: 720px;
 }
 .rg30 .rg-split-img img { width: calc(50% - 7px); height: auto; }
 
@@ -255,7 +256,6 @@
 .rg30 .rg-minor .rg-h2 { font-size: 1.35em; }
 .rg30 .rg-italic { font-style: italic; color: var(--rg-muted); }
 
-.rg30 .rg-read { max-width: 78ch; }
 
 @media (max-width: 1199px) {
 	.rg30 { font-size: 16px; }
