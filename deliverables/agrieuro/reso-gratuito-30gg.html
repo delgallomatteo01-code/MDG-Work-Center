@@ -88,11 +88,8 @@
 	padding: 40px 0 8px;
 }
 .rg30 .rg-hero-img img { width: 100%; }
-.rg30 .rg-hero-txt p {
-	padding: 14px 0 14px 18px;
-	border-left: 3px solid var(--rg-green);
-	margin-bottom: 14px;
-}
+.rg30 .rg-hero-txt p { margin-bottom: 1.1em; }
+.rg30 .rg-hero-txt p:first-child { font-size: 1.12em; }
 .rg30 .rg-hero-txt p:last-child { margin-bottom: 0; }
 
 .rg30 .rg-head {
@@ -161,15 +158,16 @@
 .rg30 .rg-trio-item {
 	background: var(--rg-grey);
 	border-radius: var(--rg-radius);
-	padding: 26px 22px;
+	padding: 20px 22px;
 	display: flex;
-	flex-direction: column;
 	align-items: center;
-	text-align: center;
-	gap: 14px;
-	font-weight: 600;
+	gap: 18px;
 }
-.rg30 .rg-trio-item img { width: 80px; }
+.rg30 .rg-trio-item img {
+	width: 46%;
+	max-width: 200px;
+	flex-shrink: 0;
+}
 
 .rg30 .rg-banner {
 	margin: 56px 0 0;
@@ -184,17 +182,19 @@
 }
 
 .rg30 .rg-split {
-	display: grid;
-	grid-template-columns: 1fr auto;
-	gap: 40px;
+	display: flex;
+	gap: 32px;
 	align-items: center;
 }
+.rg30 .rg-split > :first-child { flex: 1 1 auto; min-width: 0; }
 .rg30 .rg-split-img {
 	display: flex;
-	gap: 12px;
-	justify-content: center;
+	gap: 14px;
+	justify-content: flex-end;
+	flex: 0 0 46%;
+	max-width: 560px;
 }
-.rg30 .rg-split-img img { height: 200px; width: auto; }
+.rg30 .rg-split-img img { width: calc(50% - 7px); height: auto; }
 
 .rg30 .rg-list {
 	list-style: none;
@@ -260,7 +260,9 @@
 @media (max-width: 1199px) {
 	.rg30 { font-size: 16px; }
 	.rg30 .rg-hero { gap: 32px; }
-	.rg30 .rg-split-img img { height: 160px; }
+	.rg30 .rg-split-img { flex-basis: 42%; }
+	.rg30 .rg-trio { grid-template-columns: 1fr; }
+	.rg30 .rg-trio-item img { width: 180px; }
 }
 
 @media (max-width: 767px) {
@@ -278,7 +280,8 @@
 		gap: 20px;
 		padding-top: 20px;
 	}
-	.rg30 .rg-hero-txt p { padding: 4px 0 4px 14px; }
+
+	.rg30 .rg-hero-txt p:first-child { font-size: 1em; }
 
 	.rg30 .rg-head { margin-top: 2em; }
 	.rg30 .rg-head-note { font-size: 0.9em; }
@@ -293,18 +296,13 @@
 	.rg30 .rg-step-small { font-size: 0.92em; }
 
 	.rg30 .rg-trio { grid-template-columns: 1fr; gap: 10px; }
-	.rg30 .rg-trio-item {
-		flex-direction: row;
-		text-align: left;
-		padding: 14px 16px;
-		gap: 14px;
-	}
-	.rg30 .rg-trio-item img { width: 48px; flex-shrink: 0; }
+	.rg30 .rg-trio-item { padding: 12px 14px; gap: 14px; }
+	.rg30 .rg-trio-item img { width: 110px; }
 
 	.rg30 .rg-banner { margin-top: 36px; font-size: 1.15em; padding: 12px 16px; }
 
-	.rg30 .rg-split { grid-template-columns: 1fr; gap: 16px; }
-	.rg30 .rg-split-img img { height: 120px; }
+	.rg30 .rg-split { flex-direction: column; gap: 16px; }
+	.rg30 .rg-split-img { flex-basis: auto; max-width: none; width: 100%; justify-content: center; }
 
 	.rg30 .rg-duo { grid-template-columns: 1fr; gap: 10px; }
 
@@ -409,7 +407,7 @@
 
 	<h2 class="rg-h2">Accettazione da parte di AgriEuro</h2>
 	<div class="rg-split">
-		<div class="rg-read">
+		<div>
 			<p>Ricevuta la richiesta, AgriEuro invierà conferma dell'accettazione del Reso/Cambio Gratuito 30 Giorni nel più breve tempo possibile (sabato, domenica e festivi esclusi).</p>
 			<p>Per ragioni organizzative ed economiche, AgriEuro consentirà ad ogni utente <strong>un solo reso gratuito al mese</strong>.</p>
 			<p>Lo stato "USATO" del prodotto o il suo danneggiamento, oppure il danneggiamento o l'assenza dell'imballo sono motivo di respingimento della richiesta di Reso Gratuito 30 Giorni.</p>
@@ -431,7 +429,7 @@
 	<p class="rg-read">Il Reso Gratuito 30 Giorni può essere rigettato da AgriEuro nel caso il controllo del materiale reso presentasse almeno una delle seguenti situazioni, non rilevabili chiaramente dalle foto inviate dal cliente all'atto dell'apertura della richiesta di Reso/Cambio Gratuito 30 Giorni:</p>
 
 	<div class="rg-split">
-		<ul class="rg-list is-x rg-read">
+		<ul class="rg-list is-x">
 			<li>Prodotti usati o non più pari al nuovo e quindi non più rivendibili come tali: segni di utilizzo, di sporco, usura, danneggiamento, etc. tali da rendere il prodotto non più perfettamente "nuovo";</li>
 			<li>Macchine nelle quali è stato già inserito da parte dell'acquirente olio motore, carburante oppure olio di trasmissione;</li>
 			<li>Mancanza di una o più parti del prodotto, o della sua dotazione;</li>
