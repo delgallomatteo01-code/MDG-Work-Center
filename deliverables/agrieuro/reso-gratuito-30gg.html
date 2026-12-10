@@ -1,0 +1,536 @@
+<!-- wp:html -->
+<style>
+/* =========================================================
+   RESO GRATUITO 30 GIORNI – tutto scoped dentro .rg30
+   (nessuna regola su body / img / i globali)
+   ========================================================= */
+.rg30 {
+	--rg-green: #479A36;
+	--rg-green-dark: #367a28;
+	--rg-green-soft: #eef6ec;
+	--rg-orange: #F39200;
+	--rg-orange-soft: #fff4e5;
+	--rg-grey: #f3f3f3;
+	--rg-line: #e2e2e2;
+	--rg-text: #2b2b2b;
+	--rg-muted: #5c5c5c;
+	--rg-radius: 12px;
+
+	font-family: 'Lato', Arial, Helvetica, sans-serif;
+	font-size: 18px;
+	line-height: 1.65;
+	color: var(--rg-text);
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 20px 40px;
+	text-align: left;
+}
+.rg30 *, .rg30 *::before, .rg30 *::after { box-sizing: border-box; }
+.rg30 img { max-width: 100%; height: auto; display: block; }
+.rg30 p { margin: 0 0 1em; }
+.rg30 p:last-child { margin-bottom: 0; }
+.rg30 strong, .rg30 b { font-weight: 700; color: #1f1f1f; }
+
+/* ---------- Titoli ---------- */
+.rg30 .rg-h2, .rg30 .rg-h3 {
+	font-family: inherit;
+	text-transform: none;
+	letter-spacing: normal;
+}
+.rg30 .rg-h2 {
+	color: var(--rg-green);
+	font-size: 1.3em;
+	font-weight: 700;
+	line-height: 1.3;
+	margin: 2.4em 0 0.9em;
+	padding-bottom: 0.45em;
+	position: relative;
+}
+.rg30 .rg-h2::after {
+	content: "";
+	position: absolute;
+	left: 0; bottom: 0;
+	width: 48px; height: 3px;
+	border-radius: 2px;
+	background: var(--rg-orange);
+}
+.rg30 .rg-h3 {
+	color: var(--rg-green);
+	font-size: 1.05em;
+	font-weight: 700;
+	line-height: 1.3;
+	margin: 0 0 0.35em;
+}
+
+/* ---------- Link ---------- */
+.rg30 .rg-link-orange {
+	color: var(--rg-orange);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.rg30 .rg-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 0.4em;
+	padding: 10px 18px;
+	border: 2px solid var(--rg-green);
+	border-radius: 999px;
+	color: var(--rg-green);
+	font-weight: 700;
+	font-size: 0.9em;
+	text-decoration: none;
+	transition: background .2s, color .2s;
+}
+.rg30 .rg-cta::after { content: "→"; }
+.rg30 .rg-cta:hover { background: var(--rg-green); color: #fff; }
+
+/* ---------- Hero ---------- */
+.rg30 .rg-hero {
+	display: grid;
+	grid-template-columns: 1fr 1.1fr;
+	gap: 48px;
+	align-items: center;
+	padding: 40px 0 8px;
+}
+.rg30 .rg-hero-img img { width: 100%; }
+.rg30 .rg-hero-txt p {
+	padding: 14px 0 14px 18px;
+	border-left: 3px solid var(--rg-green);
+	margin-bottom: 14px;
+}
+.rg30 .rg-hero-txt p:last-child { margin-bottom: 0; }
+
+/* ---------- Header sezione con nota a destra ---------- */
+.rg30 .rg-head {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 6px 20px;
+	margin: 2.4em 0 0.9em;
+}
+.rg30 .rg-head .rg-h2 { margin: 0; }
+.rg30 .rg-head-note {
+	font-size: 0.85em;
+	font-style: italic;
+	color: var(--rg-muted);
+}
+
+/* ---------- Card modalità (icona + testo) ---------- */
+.rg30 .rg-steps {
+	display: grid;
+	gap: 14px;
+}
+.rg30 .rg-step {
+	display: grid;
+	grid-template-columns: 110px 1fr;
+	gap: 24px;
+	align-items: center;
+	background: var(--rg-grey);
+	border-left: 4px solid var(--rg-green);
+	border-radius: var(--rg-radius);
+	padding: 22px 28px 22px 20px;
+}
+.rg30 .rg-step img {
+	width: 90px;
+	margin: 0 auto;
+}
+.rg30 .rg-step-small {
+	display: block;
+	margin-top: 0.5em;
+	font-size: 0.88em;
+	font-style: italic;
+	color: var(--rg-muted);
+}
+
+/* ---------- Note / callout ---------- */
+.rg30 .rg-note {
+	font-size: 0.88em;
+	font-style: italic;
+	color: var(--rg-muted);
+	margin-top: 18px;
+}
+.rg30 .rg-callout {
+	background: var(--rg-orange-soft);
+	border-left: 4px solid var(--rg-orange);
+	border-radius: 0 var(--rg-radius) var(--rg-radius) 0;
+	padding: 16px 20px;
+	margin: 20px 0;
+	font-size: 0.92em;
+}
+.rg30 .rg-callout.is-italic { font-style: italic; }
+
+/* ---------- Condizioni (3 card) ---------- */
+.rg30 .rg-trio {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 18px;
+	margin-top: 18px;
+}
+.rg30 .rg-trio-item {
+	background: var(--rg-grey);
+	border-radius: var(--rg-radius);
+	padding: 26px 22px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 14px;
+	font-weight: 600;
+}
+.rg30 .rg-trio-item img { width: 80px; }
+
+/* ---------- Banner informativa ---------- */
+.rg30 .rg-banner {
+	margin: 56px 0 0;
+	padding: 16px 24px;
+	background: var(--rg-orange);
+	color: #fff;
+	font-size: 1.2em;
+	font-weight: 700;
+	letter-spacing: .02em;
+	border-radius: var(--rg-radius);
+	text-align: center;
+}
+
+/* ---------- Testo + immagini ---------- */
+.rg30 .rg-split {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 40px;
+	align-items: center;
+}
+.rg30 .rg-split-img {
+	display: flex;
+	gap: 12px;
+	justify-content: center;
+}
+.rg30 .rg-split-img img { height: 200px; width: auto; }
+
+/* ---------- Liste ---------- */
+.rg30 .rg-list {
+	list-style: none;
+	margin: 0 0 1em;
+	padding: 0;
+}
+.rg30 .rg-list li {
+	position: relative;
+	padding-left: 28px;
+	margin-bottom: 0.7em;
+}
+.rg30 .rg-list li::before {
+	content: "";
+	position: absolute;
+	left: 4px; top: 0.6em;
+	width: 9px; height: 9px;
+	border-radius: 50%;
+	background: var(--rg-green);
+}
+.rg30 .rg-list.is-x li::before {
+	content: "✕";
+	width: auto; height: auto;
+	background: none;
+	top: 0;
+	left: 2px;
+	color: #c0392b;
+	font-weight: 700;
+	font-size: 0.9em;
+}
+
+/* ---------- Due opzioni garanzia ---------- */
+.rg30 .rg-duo {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	margin: 18px 0 22px;
+}
+.rg30 .rg-duo-item {
+	background: var(--rg-green-soft);
+	border-radius: var(--rg-radius);
+	padding: 18px 20px;
+}
+.rg30 .rg-duo-item .rg-tag {
+	display: inline-block;
+	background: var(--rg-green);
+	color: #fff;
+	font-size: 0.78em;
+	font-weight: 700;
+	letter-spacing: .04em;
+	padding: 3px 10px;
+	border-radius: 999px;
+	margin-bottom: 8px;
+}
+
+/* ---------- Blocco testo secondario ---------- */
+.rg30 .rg-minor {
+	font-size: 0.92em;
+	color: #3a3a3a;
+}
+.rg30 .rg-minor .rg-h2 { font-size: 1.35em; }
+.rg30 .rg-italic { font-style: italic; color: var(--rg-muted); }
+
+/* ---------- Lunghezza riga leggibile ---------- */
+.rg30 .rg-read { max-width: 78ch; }
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+@media (max-width: 1199px) {
+	.rg30 { font-size: 16px; }
+	.rg30 .rg-hero { gap: 32px; }
+	.rg30 .rg-split-img img { height: 160px; }
+}
+
+/* =========================================================
+   MOBILE – base 14px
+   ========================================================= */
+@media (max-width: 767px) {
+	.rg30 {
+		font-size: 14px;
+		line-height: 1.7;
+		padding: 0 16px 32px;
+	}
+	.rg30 .rg-h2 { font-size: 1.3em; margin-top: 2em; }
+	.rg30 .rg-minor { font-size: 1em; }
+	.rg30 .rg-minor .rg-h2 { font-size: 1.3em; }
+
+	.rg30 .rg-hero {
+		grid-template-columns: 1fr;
+		gap: 20px;
+		padding-top: 20px;
+	}
+	.rg30 .rg-hero-txt p { padding: 4px 0 4px 14px; }
+
+	.rg30 .rg-head { margin-top: 2em; }
+	.rg30 .rg-head-note { font-size: 0.9em; }
+
+	.rg30 .rg-step {
+		grid-template-columns: 56px 1fr;
+		gap: 14px;
+		align-items: start;
+		padding: 16px 16px 16px 12px;
+	}
+	.rg30 .rg-step img { width: 52px; }
+	.rg30 .rg-step-small { font-size: 0.92em; }
+
+	.rg30 .rg-trio { grid-template-columns: 1fr; gap: 10px; }
+	.rg30 .rg-trio-item {
+		flex-direction: row;
+		text-align: left;
+		padding: 14px 16px;
+		gap: 14px;
+	}
+	.rg30 .rg-trio-item img { width: 48px; flex-shrink: 0; }
+
+	.rg30 .rg-banner { margin-top: 36px; font-size: 1.15em; padding: 12px 16px; }
+
+	.rg30 .rg-split { grid-template-columns: 1fr; gap: 16px; }
+	.rg30 .rg-split-img img { height: 120px; }
+
+	.rg30 .rg-duo { grid-template-columns: 1fr; gap: 10px; }
+
+	.rg30 .rg-note,
+	.rg30 .rg-callout { font-size: 0.93em; }
+
+	.rg30 .rg-cta { width: 100%; justify-content: center; }
+}
+</style>
+
+<div class="rg30">
+
+	<!-- ================= HERO ================= -->
+	<div class="rg-hero">
+		<div class="rg-hero-img">
+			<img src="https://www.agrieuro.com/images/categorie/sconti/grafica-reso-30gg-2.jpg" alt="Reso Gratuito 30 Giorni AgriEuro" loading="lazy">
+		</div>
+		<div class="rg-hero-txt">
+			<p>Il <strong>Reso Gratuito 30 Giorni</strong> è un servizio esclusivo che AgriEuro riserva ai suoi <a class="rg-link-orange" href="https://www.agrieuro.com/programma-premium.html" target="_blank" rel="noopener noreferrer">clienti Premium</a>, <strong>sia privati che con partita Iva</strong> (sono esclusi gli account standard e AgriEuro Professional).</p>
+			<p>Può essere richiesto <strong>entro e non oltre 30 giorni dalla data di consegna della merce</strong>: AgriEuro <strong>ritirerà gratuitamente</strong> il prodotto e successivamente provvederà al rimborso.</p>
+			<p>Il <strong>Reso Gratuito 30 Giorni è esercitabile esclusivamente sull'intero ordine</strong>; sono esclusi gli ordini costituiti da soli accessori e gli ordini relativi a pezzi di ricambio.</p>
+		</div>
+	</div>
+
+	<!-- ================= MODALITÀ ================= -->
+	<div class="rg-head">
+		<h2 class="rg-h2">Modalità di esercizio del Reso/Cambio Gratuito 30 Giorni*</h2>
+		<span class="rg-head-note">*Leggi l'informativa completa a fondo pagina</span>
+	</div>
+
+	<div class="rg-steps">
+		<div class="rg-step">
+			<img src="https://static.agrieuro.com/wp-content/uploads/sites/6/2024/09/icona-1.png" alt="" loading="lazy">
+			<div>
+				<h3 class="rg-h3">Imballo*</h3>
+				<p>È fondamentale che <strong>l'imballo originale</strong> di fabbrica <strong>non venga in alcun modo danneggiato o buttato</strong>.
+				<span class="rg-step-small">Raccomandiamo di conservare anche l'imballo aggiuntivo "AgriEuro", che facilita il riconfezionamento e protegge ulteriormente l'articolo da possibili danni nel trasporto di ritorno.</span></p>
+			</div>
+		</div>
+
+		<div class="rg-step">
+			<img src="https://static.agrieuro.com/wp-content/uploads/sites/6/2024/09/icona-2.png" alt="" loading="lazy">
+			<div>
+				<h3 class="rg-h3">Stato del prodotto*</h3>
+				<p>Il prodotto deve essere <strong>nuovo</strong>, mai usato, e in perfetto stato di conservazione.</p>
+			</div>
+		</div>
+
+		<div class="rg-step">
+			<img src="https://static.agrieuro.com/wp-content/uploads/sites/6/2024/09/icona-3.png" alt="" loading="lazy">
+			<div>
+				<h3 class="rg-h3">Tempistiche</h3>
+				<p><strong>Superato il 30° giorno</strong> dalla data di consegna dell'ordine, il reso gratuito non sarà più possibile.</p>
+			</div>
+		</div>
+
+		<div class="rg-step">
+			<img src="https://static.agrieuro.com/wp-content/uploads/sites/6/2024/09/icona-7.png" alt="" loading="lazy">
+			<div>
+				<h3 class="rg-h3">Richiesta del reso</h3>
+				<p>Nella sezione <strong>"I miei ordini"</strong> del tuo account, <strong>entra nel dettaglio dell'ordine</strong>, clicca <strong>"Apri assistenza"</strong> e scegli la motivazione <strong>"Reso/Cambio Gratuito 30 Giorni"</strong>.</p>
+				<p>Dopo aver letto e <strong>accettato le condizioni di reso</strong>, carica almeno <strong>1 foto dell'imballo</strong> e almeno <strong>3 foto chiare del prodotto</strong>: almeno una dell'intero prodotto e almeno una per ogni apparato di lavoro della macchina (ad es. lame, frese, coltelli, spatole o altre parti in movimento).</p>
+			</div>
+		</div>
+
+		<div class="rg-step">
+			<img src="https://www.agrieuro.com/images/categorie/sconti/icona-11.png" alt="" loading="lazy">
+			<div>
+				<h3 class="rg-h3">Ritiro del prodotto</h3>
+				<p>AgriEuro invia <strong>a sue spese</strong> il corriere per il <strong>ritiro</strong> dell'ordine imballato.</p>
+			</div>
+		</div>
+
+		<div class="rg-step">
+			<img src="https://www.agrieuro.com/images/categorie/sconti/icona-10.png" alt="" loading="lazy">
+			<div>
+				<h3 class="rg-h3">Rimborso</h3>
+				<p>Eseguiti con successo i controlli previsti, <strong>effettueremo il rimborso con la stessa modalità di pagamento utilizzata durante l'acquisto.</strong></p>
+			</div>
+		</div>
+	</div>
+
+	<div class="rg-callout is-italic">*Un utilizzo anche breve o il danneggiamento del prodotto (o sue parti), oppure la rottura o l'assenza dell'imballo sono motivo di respingimento della richiesta di Reso Gratuito 30 Giorni.</div>
+
+	<!-- ================= CONDIZIONI ================= -->
+	<h2 class="rg-h2">Le condizioni</h2>
+	<p>Sulla merce resa, AgriEuro effettuerà un controllo per accertare:</p>
+
+	<div class="rg-trio">
+		<div class="rg-trio-item">
+			<img src="https://static.agrieuro.com/wp-content/uploads/sites/6/2024/09/icona-4.png" alt="" loading="lazy">
+			<span>La presenza di tutti gli articoli dell'ordine</span>
+		</div>
+		<div class="rg-trio-item">
+			<img src="https://static.agrieuro.com/wp-content/uploads/sites/6/2024/09/icona-5.png" alt="" loading="lazy">
+			<span>Lo stato di ogni prodotto (non usato e integro) e dell'imballo</span>
+		</div>
+		<div class="rg-trio-item">
+			<img src="https://static.agrieuro.com/wp-content/uploads/sites/6/2024/09/icona-6.png" alt="" loading="lazy">
+			<span>La presenza di tutte le componenti e dotazioni (inclusi eventuali omaggi)</span>
+		</div>
+	</div>
+
+	<!-- ================= INFORMATIVA ================= -->
+	<div class="rg-banner" id="informativa">Informativa completa</div>
+
+	<h2 class="rg-h2">Accettazione da parte di AgriEuro</h2>
+	<div class="rg-split">
+		<div class="rg-read">
+			<p>Ricevuta la richiesta, AgriEuro invierà conferma dell'accettazione del Reso/Cambio Gratuito 30 Giorni nel più breve tempo possibile (sabato, domenica e festivi esclusi).</p>
+			<p>Per ragioni organizzative ed economiche, AgriEuro consentirà ad ogni utente <strong>un solo reso gratuito al mese</strong>.</p>
+			<p>Lo stato "USATO" del prodotto o il suo danneggiamento, oppure il danneggiamento o l'assenza dell'imballo sono motivo di respingimento della richiesta di Reso Gratuito 30 Giorni.</p>
+		</div>
+		<div class="rg-split-img">
+			<img src="https://static.agrieuro.com/wp-content/uploads/sites/6/2024/03/3°.png" alt="" loading="lazy">
+			<img src="https://static.agrieuro.com/wp-content/uploads/sites/6/2024/03/1°-2.png" alt="" loading="lazy">
+		</div>
+	</div>
+	<p class="rg-note">*L'ordine con pagamento PayPal, in caso di controversia aperta dal cliente sul sito PayPal, verrebbe subordinato all'applicazione delle condizioni contrattuali di PayPal, che prevalgono su altre condizioni transattive tra le parti (tra cui il Reso Gratuito 30 Giorni), e che obbligano la restituzione dell'ordine da parte del Cliente.</p>
+
+	<h2 class="rg-h2">Esecuzione dell'imballaggio del prodotto/i e conferma</h2>
+	<div class="rg-read">
+		<p>Ricevuta la comunicazione di accettazione, l'utente procederà allo smontaggio e re-imballaggio del prodotto/i dopodiché, dalla pagina dell'ordine nel suo account, completerà la procedura semplicemente premendo i bottoni <strong>"Conferma Imballaggio"</strong> ed infine <strong>"Effettua il Reso"</strong>.</p>
+		<p>Ottenuta questa conferma, AgriEuro provvederà a organizzare il ritiro della merce presso il domicilio del cliente.</p>
+	</div>
+
+	<h2 class="rg-h2">Esito negativo del controllo e rigetto del Reso/Cambio Gratuito 30 Giorni</h2>
+	<p class="rg-read">Il Reso Gratuito 30 Giorni può essere rigettato da AgriEuro nel caso il controllo del materiale reso presentasse almeno una delle seguenti situazioni, non rilevabili chiaramente dalle foto inviate dal cliente all'atto dell'apertura della richiesta di Reso/Cambio Gratuito 30 Giorni:</p>
+
+	<div class="rg-split">
+		<ul class="rg-list is-x rg-read">
+			<li>Prodotti usati o non più pari al nuovo e quindi non più rivendibili come tali: segni di utilizzo, di sporco, usura, danneggiamento, etc. tali da rendere il prodotto non più perfettamente "nuovo";</li>
+			<li>Macchine nelle quali è stato già inserito da parte dell'acquirente olio motore, carburante oppure olio di trasmissione;</li>
+			<li>Mancanza di una o più parti del prodotto, o della sua dotazione;</li>
+			<li>Imballo originale e protezioni del produttore assenti oppure molto danneggiati o non riutilizzabili;</li>
+			<li>Prodotti registrati sul sito del produttore o configurati tramite software, APP o altri dispositivi forniti dal produttore;</li>
+			<li>Per alcuni prodotti del catalogo AgriEuro con caratteristiche particolari (l'esclusione del reso a 30 gg è evidenziata nella descrizione del prodotto): prodotti realizzati su misura oppure prodotti che richiedono installazione e messa in opera a domicilio da parte di un tecnico specializzato;</li>
+			<li>Prodotti con motore a scoppio per i quali è stato svolto il primo avviamento dal personale di un AgriEuro Point in funzione del servizio POINT + START acquistato;</li>
+			<li>Prodotti che sono stati collaudati dal personale di un AgriEuro Point in funzione del servizio POINT + START + HOME acquistato.</li>
+		</ul>
+		<div class="rg-split-img">
+			<img src="https://static.agrieuro.com/wp-content/uploads/sites/6/2024/03/A.png" alt="" loading="lazy">
+			<img src="https://static.agrieuro.com/wp-content/uploads/sites/6/2024/03/B.png" alt="" loading="lazy">
+		</div>
+	</div>
+
+	<div class="rg-read">
+		<p>In presenza di una o più di queste condizioni, verrà data al cliente immediata comunicazione di rigetto del Reso/Cambio Gratuito 30 Giorni per mancanza dei requisiti dell'accordo (i problemi riscontrati verranno documentati con descrizione e foto), e si procederà con i seguenti rimedi:</p>
+		<ul class="rg-list">
+			<li>Rispedizione del prodotto al cliente con nostro corriere;</li>
+			<li>In subordine, in un numero limitato di casi, e a discrezione di AgriEuro, verrà attuata una riduzione del valore in base al reale stato presentato dal prodotto: verrà rimborsato il valore residuo di mercato, che per un prodotto usato è di almeno il 20% in meno. Per trasparenza, a distanza di alcuni giorni, il prodotto verrà rimesso in vendita nella nostra sezione outlet allo stesso importo riconosciuto e rimborsato al cliente. Un elenco esemplificativo della riduzione percentuale dell'importo rimborsato in funzione dei difetti riscontrati si trova nella pagina informativa Diritto di recesso; per maggiori informazioni <a class="rg-link-orange" href="https://www.agrieuro.com/diritto-di-recesso.html" target="_blank" rel="noopener noreferrer">clicca qui</a>.</li>
+		</ul>
+	</div>
+
+	<div class="rg-callout is-italic">* Il Reso/Cambio Gratuito 30 Giorni differisce dal Diritto di Recesso, ampliandone i Diritti esercitabili dal Consumatore; anche in questo caso il principio applicato si ispira al Codice del Consumo Art. 57 Comma 2: "Il consumatore è responsabile unicamente della diminuzione del valore dei beni risultante da una manipolazione dei beni diversa da quella necessaria per stabilire la natura, le caratteristiche e il funzionamento dei beni".</div>
+
+	<h2 class="rg-h2">Esercizio del Reso/Cambio Gratuito 30 Giorni / Esercizio del Diritto di Recesso</h2>
+	<div class="rg-read">
+		<p>Il Reso/Cambio Gratuito 30 Giorni di AgriEuro non pregiudica i tuoi diritti derivanti dalla legge e <strong>il tuo Diritto di Recesso</strong> (valido solo per Clienti Privati), che potrai in alternativa esercitare, entro i 14 giorni dalla ricezione dell'ordine, con spedizione di reso da te eseguita, e secondo le modalità esposte nel Codice del Consumo.</p>
+		<a class="rg-cta" href="https://www.agrieuro.com/diritto-di-recesso.html" target="_blank" rel="noopener noreferrer">Vai alla pagina Diritto di Recesso</a>
+	</div>
+
+	<!-- ================= TESTO SECONDARIO ================= -->
+	<div class="rg-minor">
+
+		<h2 class="rg-h2">Gestione dei difetti di conformità in garanzia con sostituzione/ripristino</h2>
+		<div class="rg-read">
+			<p>L'esistenza di un vizio di conformità sul prodotto (cioè, un malfunzionamento o qualsiasi altro difetto) non ha alcun effetto sull'applicazione del Reso/Cambio Gratuito 30 Giorni, come non lo ha sul normale Diritto di Recesso, la cui applicazione e modalità di esecuzione è indipendente dalla presenza o meno di vizi sul prodotto.</p>
+			<p>L'esistenza di un eventuale difetto di conformità sul prodotto dà diritto alla richiesta di garanzia, che è la strada suggerita qualora si volesse comunque disporre del bene. Basterà entrare nel proprio account, nella pagina dell'ordine, e aprire un ticket di <strong>"Assistenza in Garanzia"</strong> spiegando il tipo di difetto.</p>
+			<p>Queste sono le modalità di gestione della garanzia da parte di AgriEuro nei primi 30 giorni:</p>
+		</div>
+
+		<div class="rg-duo">
+			<div class="rg-duo-item">
+				<span class="rg-tag">SOSTITUZIONE</span>
+				<p><strong>Prodotto nuovo mai usato</strong> (salvo piccole problematiche risolvibili a distanza senza l'intervento di un tecnico).</p>
+			</div>
+			<div class="rg-duo-item">
+				<span class="rg-tag">RIPRISTINO / SOSTITUZIONE</span>
+				<p><strong>Prodotto già usato</strong>: in base all'entità del problema, ripristino di un tecnico in caso di problema di lieve entità, sostituzione in caso di problema di grave entità.</p>
+			</div>
+		</div>
+
+		<div class="rg-read rg-italic">
+			<p>* L'esistenza di un eventuale difetto di conformità sul prodotto non più pari al nuovo, usato anche una volta sola, in accordo con quanto dettato dal Codice del Consumo, non dà comunque diritto al rimborso completo del bene, ma ad attuare una riduzione del valore in base allo stato e al valore dell'oggetto nel momento in cui si richiede il reso o il diritto di recesso, come indicato dall'Art. 57 Comma 2 del Codice del Consumo.</p>
+			<p>Ti fornisce invece il diritto completo di usufruire della <strong>garanzia del venditore (o del produttore)</strong>, che prevede il <strong>ripristino o sostituzione del bene</strong> senza alcun costo per il cliente (anche i costi di ritiro e riconsegna del bene tramite corriere sono a carico del venditore).</p>
+			<p>Pertanto, qualora l'articolo risultasse non più pari al nuovo e ci fosse un problema relativo al funzionamento e conformità del prodotto, ti suggeriamo di attivare una richiesta di garanzia, al fine di consentirci di risolvere il problema con una semplice riparazione o sostituzione dell'oggetto, con un servizio che prevede il ritiro a domicilio con corriere, senza spese e preoccupazioni per il cliente.</p>
+		</div>
+		<a class="rg-cta" href="https://www.agrieuro.com/garanzia.html" target="_blank" rel="noopener noreferrer">Vai alla pagina Garanzia Legale</a>
+
+		<h2 class="rg-h2">Reso/Cambio Gratuito 30 Giorni – Considerazioni generali sulla politica</h2>
+		<div class="rg-read">
+			<p>Il reso gratuito 30 gg è stato introdotto sul mercato da molti e-commerce nel campo dell'abbigliamento, divenendo una formula quasi normale in quello specifico settore ed estesa anche in qualche e-commerce di altri settori, ma non lo troverete su e-commerce di prodotti molto tecnici, complessi, ingombranti e costosi, come quelli che AgriEuro tratta: macchine agricole, da giardino, da officina, pulizia, etc.</p>
+			<p>Essere i primi (e gli unici) a offrire il Reso/Cambio Gratuito 30 Giorni su macchine così importanti rappresenta per noi una grande sfida e un grande impegno, con l'unico scopo di fornire ai clienti un servizio di eccellenza, consentendo finalmente di fare acquisti all'insegna della più totale tranquillità.</p>
+			<p>Da oggi, in caso di un acquisto sbagliato, il cliente avrà la possibilità di aprire in pochi click una richiesta di Reso/Cambio Gratuito 30 Giorni. AgriEuro ritirerà gratuitamente il prodotto e procederà successivamente al rimborso totale del reso, <strong>entro max 14 giorni dalla ricezione in magazzino</strong>.</p>
+			<p>Lo scopo del Reso/Cambio Gratuito 30 Giorni di AgriEuro non è quello di promuovere la prova di prodotti (come un capo di abbigliamento) per consentire di decidere successivamente se acquistarlo realmente o meno, ma quello di garantire al cliente la possibilità di rendere con facilità un prodotto acquistato per una valutazione sbagliata.</p>
+			<p>Secondo lo stesso principio sarebbe da evitare di ordinare più articoli simili con l'intento poi di renderli tutti e tenere solo quello desiderato (peraltro si tratta in larga parte di articoli ingombranti, il cui trasporto richiede molte risorse).</p>
+			<p>Per questa ragione il Reso/Cambio Gratuito 30 Giorni è consentito <strong>soltanto sull'intero ordine</strong>, e non solamente su parte di esso.</p>
+			<p>L'invito ai nostri clienti è di cercare comunque di ponderare quanto più possibile la scelta del prodotto più idoneo alle proprie esigenze, in modo da fare sempre la scelta giusta, evitando così trasporti inutili in andata e ritorno.</p>
+		</div>
+
+		<div class="rg-callout"><strong>ABUSI:</strong> nel caso si ravvisassero degli abusi da parte del cliente, ad esempio il ricorso eccessivo e/o ingiustificato al Reso/Cambio Gratuito 30 Giorni su un numero troppo alto di ordini, per ragioni organizzative ed economiche, AgriEuro si riserva il diritto di applicare delle limitazioni o sospendere l'account dell'utente.</div>
+
+	</div>
+</div>
+<!-- /wp:html -->
