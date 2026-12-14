@@ -310,8 +310,14 @@
 		column-gap: 14px;
 		row-gap: 8px;
 		align-items: center;
-		padding: 14px 16px;
+		padding: 18px 16px;
+		margin: 0 -16px;
+		border: 0;
+		border-radius: 0;
+		background: var(--rg-grey);
 	}
+	.rg30 .rg-step:nth-child(even) { background: #fff; }
+	.rg30 .rg-steps { gap: 0; }
 	.rg30 .rg-step > div { display: contents; }
 	.rg30 .rg-step img { width: 80px; margin: 0; grid-column: 1; grid-row: 1; }
 	.rg30 .rg-step .rg-h3 { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.15em; }
