@@ -306,12 +306,16 @@
 	.rg30 .rg-head-note { font-size: 0.9em; }
 
 	.rg30 .rg-step {
-		grid-template-columns: 1fr;
-		gap: 10px;
-		align-items: start;
-		padding: 18px 16px;
+		grid-template-columns: 80px 1fr;
+		column-gap: 14px;
+		row-gap: 8px;
+		align-items: center;
+		padding: 14px 16px;
 	}
-	.rg30 .rg-step img { width: 130px; margin: 0 auto 4px; }
+	.rg30 .rg-step > div { display: contents; }
+	.rg30 .rg-step img { width: 80px; margin: 0; grid-column: 1; grid-row: 1; }
+	.rg30 .rg-step .rg-h3 { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.15em; }
+	.rg30 .rg-step p { grid-column: 1 / -1; margin: 0; }
 	.rg30 .rg-step-small { font-size: 0.92em; }
 
 	.rg30 .rg-trio { grid-template-columns: 1fr; gap: 10px; }
@@ -340,7 +344,7 @@
 
 	<div class="rg-hero">
 		<div class="rg-hero-img">
-			<img src="https://www.agrieuro.com/images/categorie/sconti/grafica-reso-30gg-2.jpg" alt="Reso Gratuito 30 Giorni AgriEuro" loading="lazy">
+			<img src="https://www.agrieuro.com/images/categorie/sconti/img-reso-30gg-2.png" alt="Reso Gratuito 30 Giorni AgriEuro" loading="lazy">
 		</div>
 		<div class="rg-hero-txt">
 			<p>Il <strong>Reso Gratuito 30 Giorni</strong> è un servizio esclusivo che AgriEuro riserva ai suoi <a class="rg-link-orange" href="https://www.agrieuro.com/programma-premium.html" target="_blank" rel="noopener noreferrer">clienti Premium</a>, <strong>sia privati che con partita Iva</strong> (sono esclusi gli account standard e AgriEuro Professional).</p>
