@@ -1,157 +1,250 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
-  <!-- Palette: cream #F4F1E8 · deep green #1F4D3A · leaf #3FA34D · mint #CFE8C6 · orange #F28C28 · yellow #F6C445 · ink #23313F · blue #3B6FD8 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1150" width="1400" height="1150">
+  <!-- Transparent floating illustration.
+       Palette: deep green #1F4D3A · leaf #3FA34D · dark leaf #2F8A3E · mint #CFE8C6 · orange #F28C28 · dark orange #E07415
+                yellow #F6C445 · ink #23313F · blue #3B6FD8 · soil #8A6440 -->
   <defs>
+    <path id="spark" d="M0 -20 q4 16 20 20 q-16 4 -20 20 q-4 -16 -20 -20 q16 -4 20 -20 z"/>
+    <path id="star" d="M0 -10 l2.9 5.9 l6.6 1 l-4.8 4.6 l1.1 6.5 l-5.8 -3.1 l-5.8 3.1 l1.1 -6.5 l-4.8 -4.6 l6.6 -1 z"/>
     <g id="node">
-      <circle r="74" fill="#1F4D3A" opacity="0.1" cx="6" cy="8"/>
-      <circle r="74" fill="#FFFFFF"/>
-      <circle r="74" fill="none" stroke="#CFE8C6" stroke-width="6"/>
+      <circle r="68" fill="#1F4D3A" opacity="0.13" cx="6" cy="9"/>
+      <circle r="68" fill="#FFFFFF"/>
+      <circle r="68" fill="none" stroke="#CFE8C6" stroke-width="6"/>
+    </g>
+    <g id="tractor">
+      <ellipse cx="120" cy="144" rx="124" ry="10" fill="#1F4D3A" opacity="0.25"/>
+      <rect x="40" y="110" width="146" height="18" rx="9" fill="#23313F"/>
+      <path d="M186 114 l26 6 v10 l-26 -2 z" fill="#3A4A5A"/>
+      <rect x="20" y="46" width="194" height="64" rx="22" fill="#F28C28"/>
+      <rect x="34" y="56" width="120" height="8" rx="4" fill="#F7A65A"/>
+      <path d="M112 48 v-22 a14 14 0 0 1 14 -14 h52 q36 4 40 36 z" fill="#E07415"/>
+      <path d="M130 20 h40" stroke="#F7A65A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M196 62 v30 M204 62 v30" stroke="#C4600F" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="212" cy="44" r="7" fill="#FFF3C4" stroke="#C4600F" stroke-width="3"/>
+      <path d="M12 98 a50 50 0 0 1 100 0 z" fill="#E07415"/>
+      <path d="M40 46 v-42 a10 10 0 0 1 10 -10 h22 a10 10 0 0 1 10 10 v26 h28 v16 z" fill="#23313F"/>
+      <rect x="48" y="0" width="8" height="22" rx="4" fill="#3A4A5A"/>
+      <line x1="118" y1="16" x2="104" y2="-16" stroke="#23313F" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="102" cy="-18" rx="21" ry="7" fill="#23313F"/>
+      <circle cx="62" cy="106" r="38" fill="#23313F"/>
+      <circle cx="62" cy="106" r="31" fill="none" stroke="#3A4A5A" stroke-width="4" stroke-dasharray="6 6"/>
+      <circle cx="62" cy="106" r="16" fill="#F6C445"/><circle cx="62" cy="106" r="5" fill="#23313F"/>
+      <circle cx="190" cy="118" r="25" fill="#23313F"/>
+      <circle cx="190" cy="118" r="10" fill="#F6C445"/><circle cx="190" cy="118" r="3.5" fill="#23313F"/>
+    </g>
+    <g id="bush">
+      <circle cx="0" cy="0" r="34" fill="#2F8A3E"/>
+      <circle cx="-30" cy="14" r="26" fill="#3FA34D"/>
+      <circle cx="30" cy="14" r="24" fill="#3FA34D"/>
+      <circle cx="-8" cy="-10" r="10" fill="#5FBF6A" opacity="0.8"/>
     </g>
   </defs>
 
-  <!-- Background -->
-  <rect width="1600" height="900" fill="#F4F1E8"/>
-  <circle cx="160" cy="120" r="190" fill="#E8E2D0"/>
-  <path d="M1600 0 L1600 260 C 1480 300 1360 220 1300 120 C 1260 50 1200 20 1150 0 Z" fill="#E8E2D0"/>
-  <ellipse cx="800" cy="400" rx="560" ry="330" fill="#EAF3E4"/>
+  <!-- ================= floating island base ================= -->
+  <ellipse cx="700" cy="1112" rx="420" ry="22" fill="#1F4D3A" opacity="0.12"/>
+  <path d="M150 960 C 170 1035 420 1075 700 1074 C 980 1075 1230 1035 1250 960 Z" fill="#8A6440"/>
+  <path d="M230 1002 C 420 1040 980 1040 1170 1002" stroke="#735233" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <circle cx="400" cy="1035" r="7" fill="#735233"/><circle cx="1000" cy="1040" r="6" fill="#735233"/><circle cx="700" cy="1055" r="5" fill="#A47A52"/>
+  <ellipse cx="700" cy="968" rx="550" ry="66" fill="#2F8A3E"/>
+  <ellipse cx="700" cy="960" rx="540" ry="60" fill="#3FA34D"/>
+  <ellipse cx="820" cy="950" rx="240" ry="22" fill="#5FBF6A" opacity="0.35"/>
 
-  <!-- Ground -->
-  <path d="M0 780 C 300 755 600 795 850 780 C 1100 765 1350 795 1600 775 L1600 900 L0 900 Z" fill="#3FA34D"/>
-  <path d="M0 832 C 350 812 650 848 900 832 C 1150 816 1400 846 1600 828 L1600 900 L0 900 Z" fill="#2F8A3E"/>
-
-  <!-- ===== connections (drawn under nodes) ===== -->
-  <g stroke="#1F4D3A" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16" fill="none">
-    <path d="M800 400 L450 330"/>
-    <path d="M800 400 L600 160"/>
-    <path d="M800 400 L1000 160"/>
-    <path d="M800 400 L1150 330"/>
-    <path d="M800 400 C 980 470 1080 520 1110 580"/>
-    <path d="M800 400 C 650 470 520 560 470 620"/>
+  <!-- ================= orbit + connections ================= -->
+  <ellipse cx="700" cy="400" rx="340" ry="215" fill="#CFE8C6" opacity="0.35"/>
+  <ellipse cx="700" cy="400" rx="340" ry="215" fill="none" stroke="#1F4D3A" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.6"/>
+  <g stroke="#1F4D3A" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" fill="none">
+    <path d="M700 400 L360 400"/>
+    <path d="M700 400 L460 248"/>
+    <path d="M700 400 L940 248"/>
+    <path d="M700 400 L1040 400"/>
+    <path d="M700 400 L940 552"/>
+    <path d="M700 400 L460 552"/>
+    <path d="M700 525 L700 728"/>
   </g>
-  <!-- data dots travelling on lines -->
+  <!-- data packets -->
   <g fill="#F28C28">
-    <circle cx="625" cy="365" r="9"/>
-    <circle cx="700" cy="280" r="9"/>
-    <circle cx="900" cy="280" r="9"/>
-    <circle cx="975" cy="365" r="9"/>
-    <circle cx="1010" cy="505" r="9"/>
-    <circle cx="610" cy="510" r="9"/>
+    <circle cx="520" cy="400" r="9"/><circle cx="572" cy="319" r="9"/><circle cx="828" cy="319" r="9"/>
+    <circle cx="880" cy="400" r="9"/><circle cx="828" cy="481" r="9"/><circle cx="572" cy="481" r="9"/>
+    <circle cx="700" cy="640" r="9"/>
+  </g>
+  <g fill="#3FA34D"><circle cx="700" cy="185" r="7"/><circle cx="1036" cy="460" r="6"/><circle cx="364" cy="340" r="6"/></g>
+
+  <!-- ================= HUB: AI answer ================= -->
+  <g transform="translate(700 400)">
+    <circle r="160" fill="#CFE8C6" opacity="0.55"/>
+    <circle r="140" fill="none" stroke="#3FA34D" stroke-width="3" stroke-dasharray="4 10" opacity="0.7"/>
+    <circle r="124" fill="#1F4D3A" opacity="0.18" cx="8" cy="12"/>
+    <circle r="124" fill="#1F4D3A"/>
+    <circle r="124" fill="none" stroke="#3FA34D" stroke-width="8"/>
+    <circle r="104" fill="none" stroke="#2E6650" stroke-width="3"/>
+    <path d="M-64 -44 h128 a22 22 0 0 1 22 22 v62 a22 22 0 0 1 -22 22 h-70 l-30 24 v-24 h-28 a22 22 0 0 1 -22 -22 v-62 a22 22 0 0 1 22 -22 z" fill="#FFFFFF"/>
+    <circle cx="-44" cy="-20" r="9" fill="#CFE8C6"/>
+    <use href="#spark" fill="#1F4D3A" transform="translate(-44 -20) scale(0.4)"/>
+    <rect x="-28" y="-26" width="76" height="12" rx="6" fill="#1F4D3A"/>
+    <rect x="-56" y="0" width="112" height="9" rx="4.5" fill="#B9D3B0"/>
+    <rect x="-56" y="16" width="90" height="9" rx="4.5" fill="#B9D3B0"/>
+    <circle cx="-48" cy="40" r="6" fill="#3FA34D"/><circle cx="-30" cy="40" r="6" fill="#F28C28"/><circle cx="-12" cy="40" r="6" fill="#3B6FD8"/>
+    <use href="#spark" fill="#F6C445" transform="translate(66 -98) scale(1.6)"/>
+    <use href="#spark" fill="#F6C445" transform="translate(-78 -88) scale(0.8)"/>
+    <use href="#spark" fill="#F28C28" transform="translate(104 -40) scale(0.45)"/>
   </g>
 
-  <!-- ===== HUB: AI generated answer ===== -->
-  <g transform="translate(800 400)">
-    <circle r="150" fill="#CFE8C6" opacity="0.6"/>
-    <circle r="122" fill="#1F4D3A" opacity="0.12" cx="8" cy="10"/>
-    <circle r="122" fill="#1F4D3A"/>
-    <circle r="122" fill="none" stroke="#3FA34D" stroke-width="8"/>
-    <!-- chat bubble -->
-    <path d="M-62 -40 h124 a22 22 0 0 1 22 22 v58 a22 22 0 0 1 -22 22 h-70 l-30 24 v-24 h-24 a22 22 0 0 1 -22 -22 v-58 a22 22 0 0 1 22 -22 z" fill="#FFFFFF"/>
-    <rect x="-56" y="-20" width="96" height="12" rx="6" fill="#1F4D3A"/>
-    <rect x="-56" y="2" width="112" height="10" rx="5" fill="#B9D3B0"/>
-    <rect x="-56" y="22" width="76" height="10" rx="5" fill="#B9D3B0"/>
-    <!-- sparkles -->
-    <path d="M60 -96 q6 28 34 34 q-28 6 -34 34 q-6 -28 -34 -34 q28 -6 34 -34 z" fill="#F6C445"/>
-    <path d="M-70 -84 q3 13 16 16 q-13 3 -16 16 q-3 -13 -16 -16 q13 -3 16 -16 z" fill="#F6C445"/>
-  </g>
-
-  <!-- ===== Node: website ===== -->
-  <g transform="translate(450 330)">
+  <!-- ===== website ===== -->
+  <g transform="translate(360 400)">
     <use href="#node"/>
-    <rect x="-42" y="-32" width="84" height="64" rx="10" fill="#23313F"/>
-    <rect x="-36" y="-18" width="72" height="44" rx="5" fill="#FFFFFF"/>
-    <circle cx="-34" cy="-25" r="3" fill="#F28C28"/><circle cx="-25" cy="-25" r="3" fill="#F6C445"/><circle cx="-16" cy="-25" r="3" fill="#3FA34D"/>
-    <rect x="-30" y="-12" width="30" height="22" rx="4" fill="#CFE8C6"/>
-    <rect x="6" y="-11" width="24" height="6" rx="3" fill="#3FA34D"/>
-    <rect x="6" y="0" width="24" height="5" rx="2.5" fill="#E3E6EA"/>
-    <rect x="-30" y="15" width="60" height="5" rx="2.5" fill="#E3E6EA"/>
+    <rect x="-44" y="-34" width="88" height="68" rx="10" fill="#23313F"/>
+    <rect x="-38" y="-20" width="76" height="48" rx="5" fill="#FFFFFF"/>
+    <circle cx="-35" cy="-27" r="3" fill="#F28C28"/><circle cx="-26" cy="-27" r="3" fill="#F6C445"/><circle cx="-17" cy="-27" r="3" fill="#3FA34D"/>
+    <rect x="-32" y="-14" width="64" height="18" rx="3" fill="#CFE8C6"/>
+    <path d="M-28 4 l12 -12 l10 8 l8 -6 l14 10 z" fill="#9CC78F"/>
+    <rect x="-32" y="9" width="40" height="5" rx="2.5" fill="#23313F"/>
+    <rect x="-32" y="18" width="30" height="4" rx="2" fill="#E3E6EA"/>
+    <rect x="12" y="10" width="20" height="12" rx="6" fill="#F28C28"/>
   </g>
 
-  <!-- ===== Node: social ===== -->
-  <g transform="translate(600 160)">
+  <!-- ===== social ===== -->
+  <g transform="translate(460 248)">
     <use href="#node"/>
-    <path d="M-38 -30 h76 a14 14 0 0 1 14 14 v36 a14 14 0 0 1 -14 14 h-40 l-20 16 v-16 h-16 a14 14 0 0 1 -14 -14 v-36 a14 14 0 0 1 14 -14 z" fill="#3B6FD8"/>
+    <path d="M-40 -32 h80 a14 14 0 0 1 14 14 v38 a14 14 0 0 1 -14 14 h-42 l-20 16 v-16 h-18 a14 14 0 0 1 -14 -14 v-38 a14 14 0 0 1 14 -14 z" fill="#3B6FD8"/>
     <path d="M0 22 c-20 -14 -26 -22 -26 -32 a12 12 0 0 1 26 -6 a12 12 0 0 1 26 6 c0 10 -6 18 -26 32 z" fill="#FFFFFF"/>
+    <circle cx="44" cy="-34" r="14" fill="#F28C28" stroke="#FFFFFF" stroke-width="4"/>
+    <circle cx="44" cy="-34" r="4" fill="#FFFFFF"/>
   </g>
 
-  <!-- ===== Node: video ===== -->
-  <g transform="translate(1000 160)">
+  <!-- ===== video ===== -->
+  <g transform="translate(940 248)">
     <use href="#node"/>
-    <rect x="-44" y="-30" width="88" height="60" rx="16" fill="#F28C28"/>
-    <path d="M-12 -16 l30 16 l-30 16 z" fill="#FFFFFF"/>
-    <rect x="-44" y="38" width="88" height="6" rx="3" fill="#E3E6EA"/>
-    <rect x="-44" y="38" width="40" height="6" rx="3" fill="#F28C28"/>
+    <rect x="-46" y="-34" width="92" height="62" rx="16" fill="#F28C28"/>
+    <rect x="-46" y="-34" width="92" height="20" rx="10" fill="#F7A65A" opacity="0.5"/>
+    <circle cx="0" cy="-3" r="20" fill="#FFFFFF" opacity="0.25"/>
+    <path d="M-9 -16 l24 13 l-24 13 z" fill="#FFFFFF"/>
+    <rect x="-46" y="38" width="92" height="6" rx="3" fill="#E3E6EA"/>
+    <rect x="-46" y="38" width="42" height="6" rx="3" fill="#F28C28"/>
+    <circle cx="-4" cy="41" r="7" fill="#E07415"/>
   </g>
 
-  <!-- ===== Node: reviews ===== -->
-  <g transform="translate(1150 330)">
+  <!-- ===== reviews ===== -->
+  <g transform="translate(1040 400)">
     <use href="#node"/>
-    <g fill="#F6C445">
-      <path id="star" d="M0 -16 l4.7 9.5 l10.5 1.5 l-7.6 7.4 l1.8 10.4 l-9.4 -4.9 l-9.4 4.9 l1.8 -10.4 l-7.6 -7.4 l10.5 -1.5 z" transform="translate(-34 -14)"/>
-      <use href="#star" x="34"/>
-      <use href="#star" x="68"/>
+    <circle cx="-28" cy="-26" r="14" fill="#FCE3C8"/>
+    <circle cx="-28" cy="-30" r="5" fill="#E07415"/>
+    <path d="M-37 -16 a9 8 0 0 1 18 0 z" fill="#E07415"/>
+    <rect x="-8" y="-32" width="44" height="7" rx="3.5" fill="#23313F"/>
+    <rect x="-8" y="-20" width="30" height="6" rx="3" fill="#E3E6EA"/>
+    <g fill="#F6C445" transform="translate(-36 8)">
+      <use href="#star" transform="scale(0.95)"/><use href="#star" transform="translate(18 0) scale(0.95)"/><use href="#star" transform="translate(36 0) scale(0.95)"/><use href="#star" transform="translate(54 0) scale(0.95)"/><use href="#star" transform="translate(72 0) scale(0.95)"/>
     </g>
-    <rect x="-40" y="14" width="80" height="8" rx="4" fill="#23313F"/>
-    <rect x="-40" y="30" width="56" height="8" rx="4" fill="#E3E6EA"/>
+    <rect x="-40" y="26" width="80" height="6" rx="3" fill="#E3E6EA"/>
+    <rect x="-40" y="38" width="56" height="6" rx="3" fill="#E3E6EA"/>
   </g>
 
-  <!-- ===== Node: store locator ===== -->
-  <g transform="translate(1110 600)">
+  <!-- ===== store locator ===== -->
+  <g transform="translate(940 552)">
     <use href="#node"/>
-    <path d="M-44 -18 l28 -10 l30 10 l28 -10 v54 l-28 10 l-30 -10 l-28 10 z" fill="#CFE8C6"/>
-    <path d="M-16 -28 v54 M14 -18 v54" stroke="#9CC78F" stroke-width="4"/>
-    <path d="M-40 14 q20 -8 34 4 t44 -2" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <path d="M0 -54 a22 22 0 0 1 22 22 c0 18 -22 40 -22 40 s-22 -22 -22 -40 a22 22 0 0 1 22 -22 z" fill="#F28C28"/>
-    <circle cx="0" cy="-32" r="8" fill="#FFFFFF"/>
+    <path d="M-46 -14 l28 -10 l32 10 l28 -10 v56 l-28 10 l-32 -10 l-28 10 z" fill="#CFE8C6"/>
+    <path d="M-18 -24 v56 M14 -14 v56" stroke="#9CC78F" stroke-width="4"/>
+    <path d="M-42 20 q20 -8 34 4 t44 -2" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="0" cy="10" rx="30" ry="10" fill="none" stroke="#F28C28" stroke-width="3" opacity="0.5"/>
+    <ellipse cx="0" cy="10" rx="14" ry="5" fill="#F28C28" opacity="0.3"/>
+    <path d="M0 -50 a22 22 0 0 1 22 22 c0 18 -22 38 -22 38 s-22 -20 -22 -38 a22 22 0 0 1 22 -22 z" fill="#F28C28"/>
+    <circle cx="0" cy="-28" r="8" fill="#FFFFFF"/>
   </g>
 
-  <!-- ===== Physical: local dealer / service centre ===== -->
-  <g transform="translate(300 600)">
-    <!-- building -->
-    <rect x="20" y="40" width="260" height="150" fill="#FFFFFF"/>
-    <rect x="20" y="40" width="260" height="150" fill="none" stroke="#23313F" stroke-width="0"/>
-    <path d="M0 44 L150 -20 L300 44 Z" fill="#1F4D3A"/>
+  <!-- ===== local landing page (mobile) ===== -->
+  <g transform="translate(460 552)">
+    <use href="#node"/>
+    <rect x="-28" y="-48" width="56" height="96" rx="12" fill="#23313F"/>
+    <rect x="-23" y="-38" width="46" height="78" rx="6" fill="#FFFFFF"/>
+    <rect x="-8" y="-45" width="16" height="3" rx="1.5" fill="#3A4A5A"/>
+    <rect x="-23" y="-38" width="46" height="22" rx="6" fill="#3FA34D"/>
+    <path d="M-14 -24 l14 -8 l14 8 v6 h-28 z" fill="#FFFFFF"/>
+    <path d="M-16 -6 a5 5 0 0 1 5 5 c0 4 -5 9 -5 9 s-5 -5 -5 -9 a5 5 0 0 1 5 -5 z" fill="#F28C28"/>
+    <rect x="-6" y="-4" width="24" height="5" rx="2.5" fill="#9AA5B1"/>
+    <circle cx="-16" cy="16" r="5" fill="none" stroke="#3B6FD8" stroke-width="2.5"/>
+    <rect x="-6" y="13" width="20" height="5" rx="2.5" fill="#9AA5B1"/>
+    <rect x="-17" y="27" width="34" height="9" rx="4.5" fill="#F28C28"/>
+  </g>
+
+  <!-- ================= physical dealer / service centre ================= -->
+  <g transform="translate(540 740)">
+    <!-- side wall shadow -->
+    <rect x="20" y="40" width="280" height="182" fill="#E8EDE6"/>
+    <rect x="20" y="40" width="270" height="182" fill="#FFFFFF"/>
+    <!-- roof -->
+    <path d="M-6 48 L160 -26 L326 48 Z" fill="#1F4D3A"/>
+    <path d="M40 30 L160 -16 L280 30" stroke="#2E6650" stroke-width="5" fill="none"/>
+    <rect x="-6" y="44" width="332" height="10" rx="5" fill="#2E6650"/>
+    <!-- sign -->
+    <circle cx="160" cy="12" r="26" fill="#F6C445" stroke="#FFFFFF" stroke-width="5"/>
+    <line x1="149" y1="24" x2="164" y2="9" stroke="#23313F" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="167" cy="6" r="10" fill="#23313F"/>
+    <rect x="165" y="-6" width="8" height="12" fill="#F6C445" transform="rotate(45 169 0)"/>
     <!-- awning -->
-    <g>
-      <path d="M10 70 h280 v26 a16 16 0 0 1 -32 0 a16 16 0 0 1 -31 0 a16 16 0 0 1 -31 0 a16 16 0 0 1 -31 0 a16 16 0 0 1 -31 0 a16 16 0 0 1 -31 0 a16 16 0 0 1 -31 0 a16 16 0 0 1 -31 0 a16 16 0 0 1 -31 0 z" fill="#3FA34D"/>
-      <path d="M41 70 h31 v26 h-31 z M103 70 h31 v26 h-31 z M165 70 h31 v26 h-31 z M227 70 h31 v26 h-31 z" fill="#FFFFFF"/>
-    </g>
-    <!-- sign with wrench -->
-    <circle cx="150" cy="18" r="22" fill="#F6C445"/>
-    <line x1="139" y1="29" x2="154" y2="14" stroke="#23313F" stroke-width="7" stroke-linecap="round"/><circle cx="157" cy="11" r="10" fill="#23313F"/><rect x="155" y="-1" width="8" height="12" fill="#F6C445" transform="rotate(45 159 5)"/>
-    <!-- window -->
-    <rect x="44" y="118" width="110" height="60" rx="6" fill="#CFE8C6"/>
-    <path d="M60 178 l20 -34 l22 34 z" fill="#9CC78F"/>
+    <path d="M10 76 h300 v28 a16.67 16.67 0 0 1 -33.33 0 a16.67 16.67 0 0 1 -33.33 0 a16.67 16.67 0 0 1 -33.33 0 a16.67 16.67 0 0 1 -33.33 0 a16.67 16.67 0 0 1 -33.33 0 a16.67 16.67 0 0 1 -33.33 0 a16.67 16.67 0 0 1 -33.33 0 a16.67 16.67 0 0 1 -33.33 0 a16.67 16.67 0 0 1 -33.37 0 z" fill="#3FA34D"/>
+    <path d="M43.3 76 h33.3 v28 h-33.3 z M110 76 h33.3 v28 h-33.3 z M176.7 76 h33.3 v28 h-33.3 z M243.3 76 h33.3 v28 h-33.3 z" fill="#FFFFFF"/>
+    <!-- shop window with mower on display -->
+    <rect x="38" y="132" width="132" height="72" rx="8" fill="#CFE8C6"/>
+    <path d="M50 140 l26 0 l-30 40 z" fill="#FFFFFF" opacity="0.5"/>
+    <g transform="translate(66 158) scale(0.32)"><use href="#tractor"/></g>
+    <rect x="38" y="200" width="132" height="8" rx="4" fill="#2E6650"/>
     <!-- door -->
-    <rect x="186" y="116" width="66" height="74" rx="6" fill="#23313F"/>
-    <circle cx="240" cy="156" r="4" fill="#F6C445"/>
+    <rect x="196" y="126" width="74" height="96" rx="8" fill="#23313F"/>
+    <rect x="204" y="134" width="58" height="40" rx="5" fill="#3A4A5A"/>
+    <rect x="212" y="146" width="42" height="14" rx="4" fill="#3FA34D"/>
+    <circle cx="258" cy="186" r="4" fill="#F6C445"/>
+    <!-- lamp -->
+    <path d="M182 118 h12" stroke="#23313F" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="183" cy="124" r="6" fill="#F6C445"/>
+    <!-- potted plants -->
+    <g transform="translate(26 222)">
+      <path d="M-14 -24 h28 l-4 24 h-20 z" fill="#E07415"/>
+      <circle cx="0" cy="-34" r="16" fill="#3FA34D"/><circle cx="-10" cy="-28" r="10" fill="#2F8A3E"/>
+    </g>
+    <g transform="translate(294 222)">
+      <path d="M-14 -24 h28 l-4 24 h-20 z" fill="#E07415"/>
+      <circle cx="0" cy="-34" r="16" fill="#3FA34D"/><circle cx="10" cy="-28" r="10" fill="#2F8A3E"/>
+    </g>
   </g>
 
-  <!-- tractor parked in front of the dealer -->
-  <g transform="translate(590 702) scale(0.62)">
-    <rect x="40" y="104" width="130" height="18" rx="9" fill="#23313F"/>
-    <rect x="20" y="40" width="180" height="62" rx="20" fill="#F28C28"/>
-    <path d="M108 42 v-20 a14 14 0 0 1 14 -14 h46 q30 4 34 34 z" fill="#E07415"/>
-    <path d="M44 40 v-36 a10 10 0 0 1 10 -10 h20 a10 10 0 0 1 10 10 v20 h20 v16 z" fill="#23313F"/>
-    <line x1="112" y1="12" x2="100" y2="-18" stroke="#23313F" stroke-width="7" stroke-linecap="round"/>
-    <ellipse cx="98" cy="-20" rx="20" ry="7" fill="#23313F"/>
-    <circle cx="56" cy="104" r="34" fill="#23313F"/><circle cx="56" cy="104" r="13" fill="#F6C445"/>
-    <circle cx="176" cy="114" r="24" fill="#23313F"/><circle cx="176" cy="114" r="9" fill="#F6C445"/>
+  <!-- trees + bushes -->
+  <g transform="translate(330 860)">
+    <rect x="-9" y="20" width="18" height="100" rx="7" fill="#6B4A2B"/>
+    <path d="M0 70 l-22 -22 M0 56 l18 -18" stroke="#6B4A2B" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="0" cy="-10" r="66" fill="#2F8A3E"/>
+    <circle cx="-34" cy="22" r="40" fill="#3FA34D"/>
+    <circle cx="32" cy="14" r="38" fill="#3FA34D"/>
+    <circle cx="-14" cy="-30" r="16" fill="#5FBF6A" opacity="0.8"/>
+    <circle cx="26" cy="-20" r="5" fill="#F28C28"/><circle cx="-30" cy="8" r="5" fill="#F28C28"/><circle cx="8" cy="20" r="5" fill="#F28C28"/>
   </g>
+  <use href="#bush" transform="translate(220 960) scale(0.9)"/>
+  <g transform="translate(1150 880)">
+    <rect x="-7" y="10" width="14" height="80" rx="6" fill="#6B4A2B"/>
+    <circle cx="0" cy="-10" r="50" fill="#3FA34D"/>
+    <circle cx="20" cy="10" r="30" fill="#2F8A3E"/>
+    <circle cx="-14" cy="-26" r="12" fill="#5FBF6A" opacity="0.8"/>
+  </g>
+  <use href="#bush" transform="translate(1210 965) scale(0.75)"/>
 
-  <!-- trees -->
-  <g transform="translate(1300 600)">
-    <rect x="-8" y="60" width="16" height="125" rx="6" fill="#6B4A2B"/>
-    <circle cx="0" cy="40" r="70" fill="#2F8A3E"/>
-    <circle cx="-30" cy="70" r="44" fill="#3FA34D"/>
-    <circle cx="34" cy="60" r="40" fill="#3FA34D"/>
+  <!-- grass details -->
+  <g fill="#2F8A3E">
+    <path d="M430 990 l7 -22 l6 20 l7 -16 l4 18 z"/>
+    <path d="M1060 990 l7 -22 l6 20 l7 -16 l4 18 z"/>
+    <path d="M640 998 l6 -18 l5 16 l6 -13 l3 15 z"/>
   </g>
-  <g transform="translate(1440 660)">
-    <rect x="-6" y="40" width="12" height="85" rx="5" fill="#6B4A2B"/>
-    <circle cx="0" cy="30" r="50" fill="#3FA34D"/>
-    <circle cx="18" cy="48" r="30" fill="#2F8A3E"/>
+  <g>
+    <circle cx="470" cy="1000" r="6" fill="#F6C445"/><circle cx="490" cy="1008" r="5" fill="#FFFFFF"/>
+    <circle cx="1100" cy="1000" r="6" fill="#F28C28"/><circle cx="280" cy="1000" r="5" fill="#FFFFFF"/>
   </g>
-  <g transform="translate(170 690)">
-    <rect x="-6" y="30" width="12" height="70" rx="5" fill="#6B4A2B"/>
-    <circle cx="0" cy="20" r="44" fill="#3FA34D"/>
-    <circle cx="-16" cy="36" r="26" fill="#2F8A3E"/>
+  <!-- path from door -->
+  <ellipse cx="773" cy="968" rx="44" ry="8" fill="#D9C9A6" opacity="0.8"/>
+
+  <!-- tractor next to the dealer -->
+  <g stroke="#5FBF6A" stroke-width="4" stroke-linecap="round">
+    <path d="M870 930 l-14 -8"/><path d="M868 945 l-18 0"/>
   </g>
+  <g transform="translate(880 830) scale(0.78)"><use href="#tractor"/></g>
+
+  <!-- floating sparkles -->
+  <use href="#spark" fill="#F6C445" transform="translate(1110 200) scale(0.9)"/>
+  <use href="#spark" fill="#3FA34D" transform="translate(290 230) scale(0.7)"/>
+  <use href="#spark" fill="#F28C28" transform="translate(1130 640) scale(0.5)"/>
 </svg>
